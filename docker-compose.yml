@@ -1,0 +1,52 @@
+name: frota
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-frota}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-frota}
+      POSTGRES_DB: ${POSTGRES_DB:-frota}
+    ports:
+      - '${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      PORT: 3333
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-frota}:${POSTGRES_PASSWORD:-frota}@db:5432/${POSTGRES_DB:-frota}
+      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1d}
+      WEB_URL: http://localhost:3000
+    ports:
+      - '3333:3333'
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ['full']
+
+  front:
+    build:
+      context: .
+      dockerfile: front/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3333/api
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+    profiles: ['full']
+
+volumes:
+  pgdata:

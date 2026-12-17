@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens de cor do Alcantara Transportes — tema único escuro (grafite + âmbar).
+ *
+ * Componentes usam SÓ as classes semânticas (bg-background, bg-section,
+ * bg-surface, bg-surface-2, text-foreground, bg-primary,
+ * text-primary-foreground, text-muted, border-border, border-border-strong,
+ * text-danger, text-success, text-warning) — nunca hex nem paleta do Tailwind.
+ * Superfícies em camadas, da mais funda à mais elevada:
+ * background → section → surface → surface-2.
+ * `muted`, `danger`, `success` e `warning` passam de 4.5:1 (WCAG AA) sobre as superfícies.
+ */
+
+:root {
+  color-scheme: dark;
+  --background: #0c0e11;
+  --section: #101216;
+  --surface: #15181d;
+  --surface-2: #1c2026;
+  --foreground: #f3f4f0;
+  --primary: #f5a524;
+  --primary-foreground: #0c0e11;
+  --muted: #9097a0;
+  --border: color-mix(in srgb, white 8%, transparent);
+  --border-strong: color-mix(in srgb, white 15%, transparent);
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-section: var(--section);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}

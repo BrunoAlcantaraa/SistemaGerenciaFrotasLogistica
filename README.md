@@ -1,0 +1,51 @@
+# Alcantara Transportes
+
+Sistema de gerenciamento de frotas e logística: veículos, motoristas, centros de distribuição, rotas, entregas, rastreamento, abastecimentos, manutenções, alertas, indicadores e relatórios.
+
+Trabalho de recuperação da disciplina de Programação Web — UTFPR, campus Santa Helena. Enunciado em [`docs/ENUNCIADO DA RECUPERAÇÃO.pdf`](docs/ENUNCIADO%20DA%20RECUPERA%C3%87%C3%83O.pdf); escopo em [`docs/escopo.md`](docs/escopo.md).
+
+## Stack
+
+| Camada    | Tecnologia                                                                        |
+| --------- | --------------------------------------------------------------------------------- |
+| Front     | Next.js 16 (App Router), React 19, Tailwind CSS 4, React Hook Form + Zod, Zustand |
+| Backend   | NestJS 12 (ESM), TypeORM, class-validator, JWT em cookie httpOnly, bcrypt         |
+| Banco     | PostgreSQL 17 (Docker)                                                            |
+| Testes    | Vitest (unitários no front e no backend; e2e do backend com supertest)            |
+| Qualidade | Prettier, ESLint (front), oxlint type-aware (backend), TypeScript estrito         |
+
+## Estrutura
+
+```
+├── backend/     # API REST (NestJS) — @frota/backend
+├── front/       # interface web (Next.js) — @frota/front
+├── docs/        # enunciado, escopo e guia de padrões
+└── docker-compose.yml
+```
+
+## Como rodar
+
+Pré-requisitos: Node 24+, pnpm 12 e Docker.
+
+```bash
+cp .env.example .env     # troque o JWT_SECRET
+pnpm install
+pnpm db:up               # PostgreSQL na porta 5433
+pnpm dev                 # front em http://localhost:3000, API em http://localhost:3333/api
+```
+
+Tudo em containers (banco, API e front): `docker compose --profile full up --build`.
+
+## Verificações
+
+```bash
+pnpm check                                # formatação, lint, tipos, testes e build
+pnpm --filter @frota/backend test:e2e     # e2e do backend (precisa do pnpm db:up)
+```
+
+## Decisões e funcionalidades além do escopo
+
+- **PostgreSQL no lugar do SQLite** do escopo original: o mesmo banco em desenvolvimento, testes e produção, com unicidade e integridade garantidas por constraints do banco.
+- **Porta 5433** para o banco, para não conflitar com outro PostgreSQL local na 5432.
+- **Rastreamento por polling** (a tela consulta as posições a cada poucos segundos) em vez de WebSocket.
+- Mais decisões em [`docs/escopo.md`](docs/escopo.md), seção 3.

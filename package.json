@@ -1,0 +1,25 @@
+{
+  "name": "frota",
+  "private": true,
+  "description": "Alcantara Transportes — sistema de gerenciamento de frotas e logística.",
+  "packageManager": "pnpm@12.10.1",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @frota/front --filter @frota/backend run dev:app",
+    "dev:front": "pnpm --filter @frota/front dev",
+    "dev:backend": "pnpm --filter @frota/backend start:dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "seed": "pnpm --filter @frota/backend seed",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

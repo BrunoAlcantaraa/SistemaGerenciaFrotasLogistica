@@ -1,0 +1,51 @@
+import { MiddlewareConsumer, Module, NestModule, ValidationPipe } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ROOT_ENV_FILE } from './common/config/root-env-file.js';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
+import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor.js';
+import { RequestLoggerMiddleware } from './common/middleware/request-logger.middleware.js';
+import { MIGRATIONS_GLOB } from './database/database-paths.js';
+import { HealthModule } from './modules/health/health.module.js';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true, envFilePath: ROOT_ENV_FILE }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => {
+        // Produção aplica as migrations ao subir; dev e e2e sincronizam o schema pelas entidades
+        // e nem carregam as migrations (no Vitest elas seriam importadas como `.ts` pelo Node).
+        const isProduction = config.get('NODE_ENV') === 'production';
+        return {
+          type: 'postgres',
+          url: config.getOrThrow<string>('DATABASE_URL'),
+          autoLoadEntities: true,
+          synchronize: !isProduction,
+          migrations: isProduction ? [MIGRATIONS_GLOB] : [],
+          migrationsRun: isProduction,
+        };
+      },
+    }),
+    HealthModule,
+  ],
+  providers: [
+    // Registrados via DI (e não em main.ts) para valerem também nos testes e2e.
+    {
+      provide: APP_PIPE,
+      useValue: new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_INTERCEPTOR, useClass: ResponseEnvelopeInterceptor },
+  ],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RequestLoggerMiddleware).forRoutes('{*path}');
+  }
+}
