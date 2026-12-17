@@ -17,6 +17,20 @@ describe('nav-config', () => {
     }
   });
 
+  it('libera cada cadastro só para quem o usa', () => {
+    expect(getAllowedRoles('/usuarios')).toEqual(['admin']);
+    expect(getAllowedRoles('/veiculos')).toContain('mechanic');
+    expect(getAllowedRoles('/motoristas')).not.toContain('driver');
+  });
+
+  it('todo item do menu tem regra de acesso para o papel que o vê', () => {
+    for (const role of USER_ROLES) {
+      for (const item of NAV_ITEMS[role]) {
+        expect(getAllowedRoles(item.href)).toContain(role);
+      }
+    }
+  });
+
   it('marca o item pelo prefixo da rota', () => {
     expect(findActiveNavItem(NAV_ITEMS.admin, '/painel')?.label).toBe('Painel');
     expect(findActiveNavItem(NAV_ITEMS.admin, '/outra')).toBeUndefined();

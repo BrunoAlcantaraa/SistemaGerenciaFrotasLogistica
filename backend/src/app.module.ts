@@ -7,7 +7,12 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor.js';
 import { RequestLoggerMiddleware } from './common/middleware/request-logger.middleware.js';
 import { MIGRATIONS_GLOB } from './database/database-paths.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { DistributionCentersModule } from './modules/distribution-centers/distribution-centers.module.js';
+import { DriversModule } from './modules/drivers/drivers.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { UsersModule } from './modules/users/users.module.js';
+import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
 
 @Module({
   imports: [
@@ -29,6 +34,11 @@ import { HealthModule } from './modules/health/health.module.js';
       },
     }),
     HealthModule,
+    UsersModule,
+    AuthModule,
+    DriversModule,
+    VehiclesModule,
+    DistributionCentersModule,
   ],
   providers: [
     // Registrados via DI (e não em main.ts) para valerem também nos testes e2e.

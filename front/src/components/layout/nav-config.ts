@@ -1,4 +1,4 @@
-import { LayoutDashboard, type LucideIcon } from 'lucide-react';
+import { IdCard, LayoutDashboard, Truck, Users, Warehouse, type LucideIcon } from 'lucide-react';
 import { USER_ROLES, type UserRole } from '@/lib/roles';
 
 export type NavItem = {
@@ -25,13 +25,32 @@ const DASHBOARD: NavItem = {
   icon: LayoutDashboard,
 };
 
+const VEHICLES: NavItem = { label: 'Veículos', title: 'Veículos', href: '/veiculos', icon: Truck };
+
+const DRIVERS: NavItem = {
+  label: 'Motoristas',
+  title: 'Motoristas',
+  href: '/motoristas',
+  icon: IdCard,
+};
+
+const DISTRIBUTION_CENTERS: NavItem = {
+  label: 'Centros de distribuição',
+  tabLabel: 'Centros',
+  title: 'Centros de distribuição',
+  href: '/centros',
+  icon: Warehouse,
+};
+
+const USERS: NavItem = { label: 'Usuários', title: 'Usuários', href: '/usuarios', icon: Users };
+
 // Cada módulo novo acrescenta aqui os itens dos papéis que o usam.
 export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
-  admin: [DASHBOARD],
-  fleet_manager: [DASHBOARD],
-  operator: [DASHBOARD],
+  admin: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
+  fleet_manager: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  operator: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
   driver: [DASHBOARD],
-  mechanic: [DASHBOARD],
+  mechanic: [DASHBOARD, VEHICLES],
 };
 
 type RouteAccess = {
@@ -42,7 +61,13 @@ type RouteAccess = {
 const NO_ROLES: readonly UserRole[] = [];
 
 // Rota sem regra aqui fica bloqueada para todos (falha fechada): nova página de (app) precisa ser cadastrada.
-const ROUTE_ACCESS: readonly RouteAccess[] = [{ prefix: '/painel', roles: USER_ROLES }];
+const ROUTE_ACCESS: readonly RouteAccess[] = [
+  { prefix: '/painel', roles: USER_ROLES },
+  { prefix: '/veiculos', roles: ['admin', 'fleet_manager', 'operator', 'mechanic'] },
+  { prefix: '/motoristas', roles: ['admin', 'fleet_manager', 'operator'] },
+  { prefix: '/centros', roles: ['admin', 'fleet_manager', 'operator'] },
+  { prefix: '/usuarios', roles: ['admin'] },
+];
 
 export function isPathWithin(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
