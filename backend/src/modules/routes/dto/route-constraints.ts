@@ -1,0 +1,5 @@
+export const RECIPIENT_MAX_LENGTH = 120;
+export const DELIVERY_ADDRESS_MAX_LENGTH = 200;
+export const CANCEL_REASON_MIN_LENGTH = 3;
+export const CANCEL_REASON_MAX_LENGTH = 200;
+export const MAX_DELIVERIES_PER_ROUTE = 50;
