@@ -43,7 +43,14 @@ export class VehiclesService {
   async create(dto: CreateVehicleDto): Promise<Vehicle> {
     try {
       return await this.vehiclesRepository.create({
-        ...dto,
+        plate: dto.plate,
+        brand: dto.brand,
+        model: dto.model,
+        year: dto.year,
+        type: dto.type,
+        capacityKg: dto.capacityKg,
+        insuranceExpiresOn: dto.insuranceExpiresOn,
+        licensingExpiresOn: dto.licensingExpiresOn,
         odometerKm: dto.odometerKm ?? 0,
         nextRevisionOn: dto.nextRevisionOn ?? null,
         nextRevisionKm: dto.nextRevisionKm ?? null,

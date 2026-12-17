@@ -19,7 +19,7 @@ describe('VehiclesService', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     repository.update.mockImplementation((current, changes) =>
-      Promise.resolve({ ...current, ...changes } as Vehicle),
+      Promise.resolve(Object.assign(current, changes)),
     );
   });
 
