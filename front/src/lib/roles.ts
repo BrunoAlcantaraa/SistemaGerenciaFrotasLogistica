@@ -2,12 +2,12 @@ export const USER_ROLES = ['admin', 'fleet_manager', 'operator', 'driver', 'mech
 
 export type UserRole = (typeof USER_ROLES)[number];
 
-// Por enquanto todos começam no painel; cada fase leva o papel para a tela principal dele.
+// Tela inicial de cada papel depois do login.
 export const ROLE_HOME: Record<UserRole, string> = {
   admin: '/painel',
   fleet_manager: '/painel',
   operator: '/painel',
-  driver: '/painel',
+  driver: '/minhas-rotas',
   mechanic: '/painel',
 };
 

@@ -1,4 +1,13 @@
-import { IdCard, LayoutDashboard, Truck, Users, Warehouse, type LucideIcon } from 'lucide-react';
+import {
+  IdCard,
+  LayoutDashboard,
+  Package,
+  Route,
+  Truck,
+  Users,
+  Warehouse,
+  type LucideIcon,
+} from 'lucide-react';
 import { USER_ROLES, type UserRole } from '@/lib/roles';
 
 export type NavItem = {
@@ -44,12 +53,30 @@ const DISTRIBUTION_CENTERS: NavItem = {
 
 const USERS: NavItem = { label: 'Usuários', title: 'Usuários', href: '/usuarios', icon: Users };
 
+const ROUTES: NavItem = { label: 'Rotas', title: 'Rotas', href: '/rotas', icon: Route };
+
+const DELIVERIES: NavItem = {
+  label: 'Entregas',
+  title: 'Entregas',
+  href: '/entregas',
+  icon: Package,
+};
+
+const MY_ROUTES: NavItem = {
+  label: 'Minhas rotas',
+  tabLabel: 'Rotas',
+  title: 'Minhas rotas',
+  href: '/minhas-rotas',
+  icon: Route,
+  inBottomBar: true,
+};
+
 // Cada módulo novo acrescenta aqui os itens dos papéis que o usam.
 export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
-  admin: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
-  fleet_manager: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
-  operator: [DASHBOARD, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
-  driver: [DASHBOARD],
+  admin: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
+  fleet_manager: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  operator: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  driver: [MY_ROUTES, DASHBOARD],
   mechanic: [DASHBOARD, VEHICLES],
 };
 
@@ -59,6 +86,7 @@ type RouteAccess = {
 };
 
 const NO_ROLES: readonly UserRole[] = [];
+const PLANNERS: readonly UserRole[] = ['admin', 'fleet_manager', 'operator'];
 
 // Rota sem regra aqui fica bloqueada para todos (falha fechada): nova página de (app) precisa ser cadastrada.
 const ROUTE_ACCESS: readonly RouteAccess[] = [
@@ -67,6 +95,9 @@ const ROUTE_ACCESS: readonly RouteAccess[] = [
   { prefix: '/motoristas', roles: ['admin', 'fleet_manager', 'operator'] },
   { prefix: '/centros', roles: ['admin', 'fleet_manager', 'operator'] },
   { prefix: '/usuarios', roles: ['admin'] },
+  { prefix: '/rotas', roles: PLANNERS },
+  { prefix: '/entregas', roles: PLANNERS },
+  { prefix: '/minhas-rotas', roles: ['driver'] },
 ];
 
 export function isPathWithin(pathname: string, prefix: string): boolean {

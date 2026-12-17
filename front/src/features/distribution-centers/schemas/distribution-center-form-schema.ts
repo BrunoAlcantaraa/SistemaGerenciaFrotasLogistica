@@ -1,21 +1,5 @@
 import { z } from 'zod';
-
-const DECIMAL_PATTERN = /^-?\d+([.,]\d+)?$/;
-
-/** Aceita vírgula ou ponto decimal: "-25,08" → -25.08. */
-export function parseDecimal(value: string): number {
-  return Number(value.trim().replace(',', '.'));
-}
-
-const coordinate = (label: string, limit: number): z.ZodString =>
-  z
-    .string()
-    .trim()
-    .regex(DECIMAL_PATTERN, `Informe a ${label} (ex.: -25,08).`)
-    .refine(
-      (value) => Math.abs(parseDecimal(value)) <= limit,
-      `A ${label} deve estar entre -${limit} e ${limit}.`,
-    );
+import { latitudeField, longitudeField } from '@/lib/coordinates';
 
 // Limites espelham backend/src/modules/distribution-centers/dto/distribution-center-constraints.ts.
 export const distributionCenterFormSchema = z.object({
@@ -26,8 +10,8 @@ export const distributionCenterFormSchema = z.object({
     .string()
     .trim()
     .regex(/^[A-Za-z]{2}$/, 'UF com 2 letras.'),
-  latitude: coordinate('latitude', 90),
-  longitude: coordinate('longitude', 180),
+  latitude: latitudeField,
+  longitude: longitudeField,
 });
 
 export type DistributionCenterFormValues = z.infer<typeof distributionCenterFormSchema>;

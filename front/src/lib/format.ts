@@ -43,3 +43,8 @@ export function initials(name: string): string {
   const last = words.length > 1 ? (words.at(-1)?.charAt(0) ?? '') : '';
   return `${first}${last}`.toUpperCase();
 }
+
+/** 17/12/2026 14:30 */
+export function formatDateTime(value: string): string {
+  return `${formatDate(value)} ${formatTime(value)}`;
+}

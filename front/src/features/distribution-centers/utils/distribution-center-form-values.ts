@@ -1,7 +1,5 @@
-import {
-  parseDecimal,
-  type DistributionCenterFormValues,
-} from '../schemas/distribution-center-form-schema';
+import { parseDecimal } from '@/lib/coordinates';
+import type { DistributionCenterFormValues } from '../schemas/distribution-center-form-schema';
 import type { DistributionCenter } from '../schemas/distribution-center-schema';
 import type { DistributionCenterPayload } from '../services/distribution-centers-service';
 
