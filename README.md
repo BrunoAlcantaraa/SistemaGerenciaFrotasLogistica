@@ -31,8 +31,23 @@ Pré-requisitos: Node 24+, pnpm 12 e Docker.
 cp .env.example .env     # troque o JWT_SECRET
 pnpm install
 pnpm db:up               # PostgreSQL na porta 5433
+pnpm seed                # dados de exemplo (só roda com o banco vazio)
 pnpm dev                 # front em http://localhost:3000, API em http://localhost:3333/api
 ```
+
+### Usuários de exemplo
+
+Todos com a senha `frota123`:
+
+| E-mail                | Papel              | O que acessa                            |
+| --------------------- | ------------------ | --------------------------------------- |
+| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros      |
+| `gestor@frota.dev`    | Gestor de frota    | veículos e motoristas (edita); centros  |
+| `operador@frota.dev`  | Operador logístico | consulta veículos, motoristas e centros |
+| `mecanico@frota.dev`  | Mecânico           | consulta veículos                       |
+| `motorista@frota.dev` | Motorista          | painel (as rotas dele chegam na fase 2) |
+
+O seed também cria motoristas com CNH vencendo e vencida, e veículos com seguro/licenciamento a vencer, para os alertas aparecerem.
 
 Tudo em containers (banco, API e front): `docker compose --profile full up --build`.
 
