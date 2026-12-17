@@ -1,0 +1,38 @@
+import type { DataSource } from 'typeorm';
+import type { Clock } from '../../common/clock/clock.js';
+import type { PasswordHasher } from '../../modules/auth/password-hasher.js';
+import { User } from '../../modules/users/entities/user.entity.js';
+import type { SeedScope } from './seed-context.js';
+import { seedDistributionCenters } from './seed-distribution-centers.js';
+import { seedDrivers } from './seed-drivers.js';
+import { hashSeedPassword, seedUsers } from './seed-users.js';
+import { seedVehicles } from './seed-vehicles.js';
+
+export type SeedResult = 'seeded' | 'skipped';
+
+/**
+ * Popula o banco com dados de exemplo, relativos à data de hoje. Só roda com o banco vazio
+ * (sem usuários), para nunca misturar com dados reais; tudo acontece em uma transação.
+ */
+export class DatabaseSeeder {
+  constructor(
+    private readonly dataSource: DataSource,
+    private readonly passwordHasher: PasswordHasher,
+    private readonly clock: Clock,
+  ) {}
+
+  async run(): Promise<SeedResult> {
+    if ((await this.dataSource.getRepository(User).count()) > 0) {
+      return 'skipped';
+    }
+    const passwordHash = await hashSeedPassword(this.passwordHasher);
+    await this.dataSource.transaction(async (manager) => {
+      const scope: SeedScope = { manager, today: this.clock.today() };
+      await seedUsers(scope, passwordHash);
+      await seedDrivers(scope, passwordHash);
+      await seedVehicles(scope);
+      await seedDistributionCenters(scope);
+    });
+    return 'seeded';
+  }
+}
