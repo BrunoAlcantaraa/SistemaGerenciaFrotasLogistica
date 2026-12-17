@@ -39,15 +39,17 @@ pnpm dev                 # front em http://localhost:3000, API em http://localho
 
 Todos com a senha `frota123`:
 
-| E-mail                | Papel              | O que acessa                            |
-| --------------------- | ------------------ | --------------------------------------- |
-| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros      |
-| `gestor@frota.dev`    | Gestor de frota    | veículos e motoristas (edita); centros  |
-| `operador@frota.dev`  | Operador logístico | consulta veículos, motoristas e centros |
-| `mecanico@frota.dev`  | Mecânico           | consulta veículos                       |
-| `motorista@frota.dev` | Motorista          | painel (as rotas dele chegam na fase 2) |
+| E-mail                | Papel              | O que acessa                                              |
+| --------------------- | ------------------ | --------------------------------------------------------- |
+| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                        |
+| `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros  |
+| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas e centros |
+| `mecanico@frota.dev`  | Mecânico           | consulta veículos                                         |
+| `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, encerra           |
 
-O seed também cria motoristas com CNH vencendo e vencida, e veículos com seguro/licenciamento a vencer, para os alertas aparecerem.
+O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer e quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), para os alertas e atrasos aparecerem.
+
+Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento): `docker compose down -v && pnpm db:up && pnpm seed`.
 
 Tudo em containers (banco, API e front): `docker compose --profile full up --build`.
 

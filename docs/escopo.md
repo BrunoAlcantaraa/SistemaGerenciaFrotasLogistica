@@ -112,7 +112,7 @@ Cada fase fecha com `pnpm check` verde e merge na `main`. Se o prazo apertar, as
 ## 9. Prazo e situação
 
 - **Entrega: 18/12/2026, até 23:59.** Layout livre (sem protótipo).
-- Fase 0 concluída em 17/12.
+- Fases 0, 1 e 2 concluídas em 17/12.
 
 Em aberto:
 
