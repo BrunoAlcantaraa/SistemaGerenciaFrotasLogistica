@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 
-export type BadgeTone = 'neutral' | 'success' | 'danger' | 'primary';
+export type BadgeTone = 'neutral' | 'success' | 'danger' | 'primary' | 'warning';
 
 type BadgeProps = {
   tone?: BadgeTone | undefined;
@@ -13,6 +13,7 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   success: 'bg-success/10 text-success',
   danger: 'bg-danger/10 text-danger',
   primary: 'bg-primary/15 text-primary',
+  warning: 'bg-warning/10 text-warning',
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
@@ -20,6 +21,7 @@ const DOT_CLASSES: Record<BadgeTone, string> = {
   success: 'bg-success',
   danger: 'bg-danger',
   primary: 'bg-primary',
+  warning: 'bg-warning',
 };
 
 export function Badge({ tone = 'neutral', dot = false, children }: BadgeProps): ReactElement {
