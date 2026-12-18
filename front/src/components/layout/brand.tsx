@@ -1,5 +1,5 @@
-import { Truck } from 'lucide-react';
 import type { ReactElement } from 'react';
+import { BrandMark } from './brand-mark';
 
 export const BRAND_NAME = 'Alcantara Transportes';
 
@@ -8,7 +8,7 @@ export function Brand(): ReactElement {
   return (
     <div className="flex items-center gap-2.5">
       <span className="flex size-7 items-center justify-center rounded-lg bg-primary">
-        <Truck aria-hidden="true" className="size-4 text-primary-foreground" />
+        <BrandMark className="size-[22px] text-primary-foreground" />
       </span>
       <span className="text-[18px] font-semibold tracking-[-0.4px] text-foreground">
         {BRAND_NAME}
