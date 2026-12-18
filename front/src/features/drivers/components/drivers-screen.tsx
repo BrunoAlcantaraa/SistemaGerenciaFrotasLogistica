@@ -5,16 +5,16 @@ import type { ReactElement } from 'react';
 import { ActiveToggleDialog } from '@/components/ui/active-toggle-dialog';
 import { AsyncContent } from '@/components/ui/async-content';
 import { DataTable } from '@/components/ui/data-table';
-import { FormPanel } from '@/components/ui/form-panel';
 import { ListFilters } from '@/components/ui/list-filters';
 import { ManagementLayout } from '@/components/ui/management-layout';
-import { RowActions } from '@/components/ui/row-actions';
+import { DocumentsDialog, useDocumentsDialog } from '@/features/documents';
 import { ACTIVE_FILTER_OPTIONS } from '@/lib/active-filter';
 import { useHasRole } from '@/lib/use-current-role';
 import { useDriversAdmin } from '../hooks/use-drivers-admin';
 import type { Driver } from '../schemas/driver-schema';
 import { DRIVER_COLUMNS } from './driver-columns';
-import { DriverFormFields } from './driver-form-fields';
+import { DriverFormPanel } from './driver-form-panel';
+import { DriverRowActions } from './driver-row-actions';
 
 const MANAGER_ROLES = ['admin', 'fleet_manager'] as const;
 
@@ -24,25 +24,12 @@ function describeToggle(driver: Driver, isReactivating: boolean): string {
     : `${driver.name} perde o acesso e não recebe novas rotas. O histórico é mantido.`;
 }
 
-// Gestor e admin cadastram; o operador só consulta (para montar rotas).
+// Gestor e admin cadastram; o operador só consulta (para montar rotas), inclusive os documentos.
 export function DriversScreen(): ReactElement {
   const admin = useDriversAdmin();
   const { form, toggle } = admin;
   const canManage = useHasRole(MANAGER_ROLES);
-  const isEditing = form.editing !== undefined;
-
-  const panel = form.isOpen ? (
-    <FormPanel
-      title={form.editing === undefined ? 'Novo motorista' : `Editar ${form.editing.name}`}
-      submitLabel={isEditing ? 'Salvar' : 'Cadastrar'}
-      isSaving={form.isSaving}
-      saveError={form.saveError}
-      onClose={form.close}
-      onSubmit={form.submit}
-    >
-      <DriverFormFields form={form.form} isEditing={isEditing} />
-    </FormPanel>
-  ) : null;
+  const documents = useDocumentsDialog();
 
   return (
     <ManagementLayout
@@ -61,7 +48,7 @@ export function DriversScreen(): ReactElement {
           onSelectedChange={admin.setActive}
         />
       }
-      panel={panel}
+      panel={form.isOpen ? <DriverFormPanel form={form} /> : null}
     >
       <AsyncContent
         data={admin.drivers}
@@ -82,13 +69,14 @@ export function DriversScreen(): ReactElement {
             getRowId={(driver) => driver.id}
             selectedId={form.isOpen ? form.editing?.id : undefined}
             actions={
-              canManage
+              documents.canView
                 ? (driver) => (
-                    <RowActions
-                      name={driver.name}
-                      isInactive={!driver.isActive}
-                      onEdit={() => form.openEdit(driver)}
-                      onToggle={() => toggle.request(driver)}
+                    <DriverRowActions
+                      driver={driver}
+                      canManage={canManage}
+                      onEdit={form.openEdit}
+                      onToggle={toggle.request}
+                      onDocuments={documents.open}
                     />
                   )
                 : undefined
@@ -102,6 +90,7 @@ export function DriversScreen(): ReactElement {
         isActive={(driver) => driver.isActive}
         describe={describeToggle}
       />
+      <DocumentsDialog owner={documents.owner} onClose={documents.close} />
     </ManagementLayout>
   );
 }
