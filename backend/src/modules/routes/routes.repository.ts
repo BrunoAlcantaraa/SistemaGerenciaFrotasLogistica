@@ -9,6 +9,7 @@ export type RouteFilter = {
   status?: RouteStatus | undefined;
   date?: string | undefined;
   driverId?: string | undefined;
+  vehicleId?: string | undefined;
 };
 
 @Injectable()
@@ -18,13 +19,14 @@ export class RoutesRepository {
     private readonly dataSource: DataSource,
   ) {}
 
-  findAll({ status, date, driverId }: RouteFilter): Promise<Route[]> {
+  findAll({ status, date, driverId, vehicleId }: RouteFilter): Promise<Route[]> {
     const query = this.withRelations()
       .orderBy('route.plannedOn', 'DESC')
       .addOrderBy('route.number', 'DESC');
     if (status !== undefined) query.andWhere('route.status = :status', { status });
     if (date !== undefined) query.andWhere('route.plannedOn = :date', { date });
     if (driverId !== undefined) query.andWhere('route.driverId = :driverId', { driverId });
+    if (vehicleId !== undefined) query.andWhere('route.vehicleId = :vehicleId', { vehicleId });
     return query.getMany();
   }
 

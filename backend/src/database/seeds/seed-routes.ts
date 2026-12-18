@@ -174,11 +174,12 @@ function tomorrowRoute({ today }: Clock, fleet: SeedFleet): SeedRoute {
 export async function seedRoutes(
   { manager, today, now }: SeedScope,
   fleet: SeedFleet,
-): Promise<void> {
+): Promise<Route[]> {
   const clock = { today, now };
   const specs = [yesterdayRoute, inProgressRoute, plannedTodayRoute, tomorrowRoute].map((build) =>
     build(clock, fleet),
   );
+  const routes: Route[] = [];
   for (const { route, origin, vehicle, driver, stops } of specs) {
     const saved = await manager.save(
       manager.create(Route, {
@@ -193,5 +194,7 @@ export async function seedRoutes(
         manager.create(Delivery, { ...stop, routeId: saved.id, sequence: index + 1 }),
       ),
     );
+    routes.push(saved);
   }
+  return routes;
 }

@@ -63,7 +63,7 @@ describe('useSessionGuard', () => {
 
     renderHook(() => useSessionGuard(ADMIN_ROUTE));
 
-    expect(replaceMock).toHaveBeenCalledWith('/painel');
+    expect(replaceMock).toHaveBeenCalledWith('/manutencoes');
   });
 
   it('admin em rota de motorista volta ao início dele', () => {

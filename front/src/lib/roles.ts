@@ -8,7 +8,7 @@ export const ROLE_HOME: Record<UserRole, string> = {
   fleet_manager: '/painel',
   operator: '/painel',
   driver: '/minhas-rotas',
-  mechanic: '/painel',
+  mechanic: '/manutencoes',
 };
 
 export const ROLE_LABEL: Record<UserRole, string> = {

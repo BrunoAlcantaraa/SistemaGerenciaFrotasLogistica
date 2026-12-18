@@ -1,4 +1,12 @@
-import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Check,
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from 'typeorm';
 import {
   CANCEL_REASON_MAX_LENGTH,
   DELIVERY_ADDRESS_MAX_LENGTH,
@@ -18,7 +26,8 @@ export class Delivery {
 
   @ManyToOne(() => Route, (route) => route.deliveries, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'route_id' })
-  route: Route;
+  // Relation<> evita o ciclo de import no ESM (o decorator não lê a classe na carga).
+  route: Relation<Route>;
 
   /** Ordem de visita na rota, a partir de 1. */
   @Column({ type: 'smallint' })

@@ -6,6 +6,7 @@ Leia antes de mexer no código:
 
 - [`docs/guia-padroes-projeto.md`](docs/guia-padroes-projeto.md) — **as regras do projeto** (stack, camadas, tipagem, testes, configurações). Em conflito, o guia prevalece sobre o AGENTS.md de cada app.
 - [`docs/escopo.md`](docs/escopo.md) — o que o sistema faz, papéis, entidades, decisões e fases.
+- [`docs/progresso.md`](docs/progresso.md) — **onde o trabalho parou**, próximos passos e armadilhas já encontradas.
 - [`front/AGENTS.md`](front/AGENTS.md) e [`backend/AGENTS.md`](backend/AGENTS.md) — detalhes de cada framework.
 
 ## Resumo das regras
