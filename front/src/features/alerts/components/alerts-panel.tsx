@@ -6,6 +6,7 @@ import { AsyncContent } from '@/components/ui/async-content';
 import { Badge } from '@/components/ui/badge';
 import { useAlerts } from '../hooks/use-alerts';
 import { AlertItem } from './alert-item';
+import { plural } from '@/lib/plural';
 
 // RF10: vencimentos de CNH, seguro, licenciamento, revisão e documentos (até 30 dias).
 export function AlertsPanel(): ReactElement {
@@ -18,7 +19,7 @@ export function AlertsPanel(): ReactElement {
         </h2>
         {alerts === undefined || alerts.length === 0 ? null : (
           <div className="flex gap-2">
-            <Badge tone="danger">{`${expiredCount} vencido${expiredCount === 1 ? '' : 's'}`}</Badge>
+            <Badge tone="danger">{plural(expiredCount, 'vencido', 'vencidos')}</Badge>
             <Badge tone="warning">{`${expiringCount} a vencer`}</Badge>
           </div>
         )}

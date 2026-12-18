@@ -3,6 +3,7 @@ import { StatCard } from '@/components/ui/stat-card';
 import type { OperationalReport } from '../schemas/report-schemas';
 import { OPERATIONAL_COLUMNS } from './operational-columns';
 import { ReportTable } from './report-table';
+import { plural } from '@/lib/plural';
 
 type OperationalReportViewProps = {
   report: OperationalReport;
@@ -19,7 +20,11 @@ export function OperationalReportView({ report }: OperationalReportViewProps): R
         <StatCard
           label="Atrasadas"
           value={String(summary.completedLate + summary.pendingLate)}
-          hint={`${summary.completedLate} concluídas fora do prazo`}
+          hint={plural(
+            summary.completedLate,
+            'concluída fora do prazo',
+            'concluídas fora do prazo',
+          )}
         />
         <StatCard label="Pendentes" value={String(summary.pending)} />
         <StatCard label="Canceladas" value={String(summary.cancelled)} />
