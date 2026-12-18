@@ -1,6 +1,7 @@
 import type { DataColumn } from '@/components/ui/data-table';
 import type { ProductivityDriverRow } from '../schemas/report-schemas';
 import { formatKm, formatPercent } from '../utils/report-format';
+import { plural } from '@/lib/plural';
 
 export const PRODUCTIVITY_COLUMNS: readonly DataColumn<ProductivityDriverRow>[] = [
   {
@@ -16,7 +17,9 @@ export const PRODUCTIVITY_COLUMNS: readonly DataColumn<ProductivityDriverRow>[] 
     cell: (driver) => (
       <span className="flex flex-col text-sm">
         {formatPercent(driver.onTimePercent)}
-        <span className="text-xs text-muted">{driver.deliveriesOnTime} entregas</span>
+        <span className="text-xs text-muted">
+          {plural(driver.deliveriesOnTime, 'entrega', 'entregas')}
+        </span>
       </span>
     ),
   },
