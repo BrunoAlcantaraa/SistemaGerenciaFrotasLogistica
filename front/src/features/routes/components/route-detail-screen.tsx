@@ -8,6 +8,7 @@ import { routeActions, type RouteViewer } from '../utils/route-permissions';
 import { DeliveryCard } from './delivery-card';
 import { RouteActionsBar } from './route-actions-bar';
 import { RouteDialogs } from './route-dialogs';
+import { RouteLiveSection } from './route-live-section';
 import { RouteOverview } from './route-overview';
 import { RouteStatusBadge } from './route-status-badge';
 
@@ -34,6 +35,7 @@ export function RouteDetailScreen({ routeId, viewer }: RouteDetailScreenProps): 
             actions={<RouteActionsBar route={route} viewer={viewer} detail={detail} />}
           />
           <RouteOverview route={route} />
+          <RouteLiveSection route={route} viewer={viewer} />
           <section aria-labelledby="deliveries-title" className="flex flex-col gap-3">
             <h2 id="deliveries-title" className="text-base font-semibold text-foreground">
               Entregas na ordem de visita

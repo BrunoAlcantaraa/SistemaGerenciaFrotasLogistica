@@ -31,8 +31,8 @@ Herdados do escopo do trabalho final (guia, seção 1):
 | Estrutura                | Monorepo pnpm com `front/` (Next) e `backend/` (NestJS)                                 | decidido |
 | Fluxo de trabalho        | Individual: branch por assunto, `pnpm check`, merge local na `main`; sem PR nem ruleset | decidido |
 | Tempo real (RF5)         | **Polling** a cada 10 s; sem WebSocket                                                  | decidido |
-| Mapa (RF5)               | Leaflet (`react-leaflet`) com tiles do OpenStreetMap: gratuito, sem chave de API        | proposto |
-| Fonte das posições (RF5) | Navegador do motorista (`navigator.geolocation`) + script simulador para a demonstração | proposto |
+| Mapa (RF5)               | Leaflet (`react-leaflet`) com tiles do OpenStreetMap: gratuito, sem chave de API        | decidido |
+| Fonte das posições (RF5) | Navegador do motorista (`navigator.geolocation`) + script simulador para a demonstração | decidido |
 | Alertas (RF10)           | Calculados na consulta (sem tabela nem agendador)                                       | proposto |
 | ERP                      | Fora da implementação: relatórios exportados em CSV fazem o papel da integração         | proposto |
 
@@ -112,7 +112,7 @@ Cada fase fecha com `pnpm check` verde e merge na `main`. Se o prazo apertar, as
 ## 9. Prazo e situação
 
 - **Entrega: 18/12/2026, até 23:59.** Layout livre (sem protótipo).
-- Fases 0, 1 e 2 concluídas em 17/12.
+- Fases 0, 1 e 2 concluídas em 17/12; fase 3 em 18/12.
 
 Em aberto:
 
