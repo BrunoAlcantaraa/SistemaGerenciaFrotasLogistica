@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
 import type { SessionUser } from '@/stores/session-store';
 import { Brand } from './brand';
-import { SidebarItem } from './sidebar-item';
 import type { NavItem } from './nav-config';
+import { SidebarNav } from './sidebar-nav';
 import { UserMenu } from './user-menu';
 
 type SidebarProps = {
@@ -19,18 +19,7 @@ export function Sidebar({ user, navItems, activeHref, onNavigate }: SidebarProps
         <div className="px-2">
           <Brand />
         </div>
-        <nav aria-label="Principal">
-          <ul className="flex flex-col gap-0.5">
-            {navItems.map((item) => (
-              <SidebarItem
-                key={item.href}
-                item={item}
-                isActive={item.href === activeHref}
-                onNavigate={onNavigate}
-              />
-            ))}
-          </ul>
-        </nav>
+        <SidebarNav navItems={navItems} activeHref={activeHref} onNavigate={onNavigate} />
       </div>
       <div className="w-full">
         <UserMenu user={user} />
