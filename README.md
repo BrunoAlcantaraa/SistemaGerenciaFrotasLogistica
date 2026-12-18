@@ -53,6 +53,19 @@ Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento
 
 Tudo em containers (banco, API e front): `docker compose --profile full up --build`.
 
+### Rastreamento (RF5)
+
+O motorista liga **Compartilhar localização** no detalhe da rota em andamento: o navegador envia a posição do GPS a cada 10 s, e o operador acompanha em **Rastreamento**, que consulta a API a cada 10 s (polling). O mapa usa Leaflet com tiles do OpenStreetMap (gratuito, sem chave).
+
+Para a demonstração sem andar de caminhão, com a API rodando:
+
+```bash
+pnpm simulate                                         # motorista@frota.dev
+pnpm simulate motorista@frota.dev ana.ribeiro@frota.dev   # vários motoristas
+```
+
+O simulador entra como o motorista, inicia a rota do dia se ainda estiver planejada e envia posições da origem até cada entrega pendente (uma a cada 3 s).
+
 ## Verificações
 
 ```bash
