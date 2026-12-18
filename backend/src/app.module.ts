@@ -10,6 +10,7 @@ import { MIGRATIONS_GLOB } from './database/database-paths.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { DistributionCentersModule } from './modules/distribution-centers/distribution-centers.module.js';
 import { RoutesModule } from './modules/routes/routes.module.js';
+import { TrackingModule } from './modules/tracking/tracking.module.js';
 import { DriversModule } from './modules/drivers/drivers.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { UsersModule } from './modules/users/users.module.js';
@@ -41,6 +42,7 @@ import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
     VehiclesModule,
     DistributionCentersModule,
     RoutesModule,
+    TrackingModule,
   ],
   providers: [
     // Registrados via DI (e não em main.ts) para valerem também nos testes e2e.

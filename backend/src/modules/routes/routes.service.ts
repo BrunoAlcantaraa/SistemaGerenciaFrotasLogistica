@@ -47,6 +47,16 @@ export class RoutesService {
     return this.routesRepository.findAll({ driverId: driver.id });
   }
 
+  /** Rota em andamento do motorista logado (no máximo uma por dia), ou null. */
+  async findInProgressFor(user: AuthUser): Promise<Route | null> {
+    const driver = await this.drivers.findByUserId(user.id);
+    const [route] = await this.routesRepository.findAll({
+      driverId: driver.id,
+      status: RouteStatus.InProgress,
+    });
+    return route ?? null;
+  }
+
   /** O motorista só enxerga as próprias rotas (as dos outros respondem 404). */
   async findVisible(id: string, user: AuthUser): Promise<Route> {
     const route = await this.routesRepository.findById(id);

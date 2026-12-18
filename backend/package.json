@@ -23,7 +23,8 @@
     "migration:generate": "nest build && typeorm -d dist/database/data-source.js migration:generate",
     "migration:run": "nest build && typeorm -d dist/database/data-source.js migration:run",
     "migration:revert": "nest build && typeorm -d dist/database/data-source.js migration:revert",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "simulate": "nest build && node dist/simulator/run-simulator.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
