@@ -48,8 +48,8 @@ export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
     REPORTS,
   ],
   operator: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
-  driver: [MY_ROUTES, DRIVER_DASHBOARD],
-  mechanic: [MAINTENANCES, DASHBOARD, VEHICLES],
+  driver: [DRIVER_DASHBOARD, MY_ROUTES],
+  mechanic: [DASHBOARD, MAINTENANCES, VEHICLES],
 };
 
 type RouteAccess = {

@@ -33,8 +33,8 @@ describe('buildNavSections', () => {
 
   it('menus curtos (motorista e mecânico) continuam em lista simples', () => {
     expect(outline(buildNavSections(NAV_ITEMS.mechanic))).toEqual([
-      'Manutenções',
       'Painel',
+      'Manutenções',
       'Veículos',
     ]);
     expect(buildNavSections(NAV_ITEMS.driver).every((section) => section.kind === 'item')).toBe(
