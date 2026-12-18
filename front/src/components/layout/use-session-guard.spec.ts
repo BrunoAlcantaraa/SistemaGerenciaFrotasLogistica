@@ -52,7 +52,7 @@ describe('useSessionGuard', () => {
 
     const { result } = renderHook(() => useSessionGuard(ADMIN_ROUTE));
 
-    expect(replaceMock).toHaveBeenCalledWith('/minhas-rotas');
+    expect(replaceMock).toHaveBeenCalledWith('/painel');
     expect(toast.error).toHaveBeenCalledTimes(1);
     expect(toast.error).toHaveBeenCalledWith(FORBIDDEN_MESSAGE);
     expect(result.current).toEqual({ status: 'checking' });
@@ -63,7 +63,7 @@ describe('useSessionGuard', () => {
 
     renderHook(() => useSessionGuard(ADMIN_ROUTE));
 
-    expect(replaceMock).toHaveBeenCalledWith('/manutencoes');
+    expect(replaceMock).toHaveBeenCalledWith('/painel');
   });
 
   it('admin em rota de motorista volta ao início dele', () => {
