@@ -149,7 +149,7 @@ Entre como `operador@frota.dev`. Repare que o menu não tem Relatórios nem Abas
 
 Entre como `motorista@frota.dev`, no modo celular.
 
-1. **Minhas rotas.** Abra a rota em andamento (RF1: o motorista só opera logado).
+1. **Painel do motorista.** Mostre a rota de hoje com a próxima entrega, a validade da própria CNH e os últimos abastecimentos. **Abrir rota** leva ao detalhe (RF1: o motorista só opera logado).
 2. **Compartilhar localização.** O navegador pede permissão e passa a enviar a posição do GPS para o mapa do operador.
 3. **Concluir entrega** em uma entrega pendente.
 4. **Registrar abastecimento (RF7).** Primeiro tente um hodômetro **menor** que o atual: a API recusa. Depois registre com o valor certo. O hodômetro do veículo é atualizado.
@@ -159,10 +159,11 @@ Entre como `motorista@frota.dev`, no modo celular.
 
 Entre como `mecanico@frota.dev`.
 
-1. **Manutenções (RF8).** Abra a do **PRN3C45** ("Revisão dos 40 mil km"), que está em andamento. O veículo está em manutenção e não pode ser escalado em rotas.
-2. **Registrar serviço (RF9):** descrição e custo. Só o mecânico tem esse botão.
-3. **Concluir manutenção:** o veículo volta a ficar ativo.
-4. Feche o ciclo: entre de novo como gestor, e a disponibilidade no Painel passa de 80% para **100%**.
+1. **Painel da oficina.** Mostre os contadores (em andamento, agendadas, atrasadas) e as listas.
+2. **Manutenções (RF8).** Abra a do **PRN3C45** ("Revisão dos 40 mil km"), que está em andamento. O veículo está em manutenção e não pode ser escalado em rotas.
+3. **Registrar serviço (RF9):** descrição e custo. Só o mecânico tem esse botão.
+4. **Concluir manutenção:** o veículo volta a ficar ativo.
+5. Feche o ciclo: entre de novo como gestor, e a disponibilidade no Painel passa de 80% para **100%**.
 
 ### 3.5 Admin (opcional, 1 min)
 

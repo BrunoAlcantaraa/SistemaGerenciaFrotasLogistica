@@ -22,6 +22,11 @@ export type UpdateDriverPayload = Partial<DriverLicensePayload> & { isActive?: b
 
 const driverPath = (id: string): string => `${DRIVERS_PATH}/${encodeURIComponent(id)}`;
 
+/** Perfil do motorista logado (CNH e situação dela). */
+export function getMyDriver(): Promise<Driver> {
+  return api.get(`${DRIVERS_PATH}/me`, driverSchema);
+}
+
 export function listDrivers(): Promise<Driver[]> {
   return api.get(DRIVERS_PATH, z.array(driverSchema));
 }

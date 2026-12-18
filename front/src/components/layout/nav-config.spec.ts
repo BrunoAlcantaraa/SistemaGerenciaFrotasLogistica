@@ -11,9 +11,9 @@ describe('nav-config', () => {
     expect(getAllowedRoles('/rota-desconhecida')).toEqual([]);
   });
 
-  it('todo papel tem o painel no menu', () => {
+  it('o painel é o primeiro item do menu de todo papel', () => {
     for (const role of USER_ROLES) {
-      expect(NAV_ITEMS[role].some((item) => item.href === '/painel')).toBe(true);
+      expect(NAV_ITEMS[role][0]?.href).toBe('/painel');
     }
   });
 
@@ -28,6 +28,15 @@ describe('nav-config', () => {
       for (const item of NAV_ITEMS[role]) {
         expect(getAllowedRoles(item.href)).toContain(role);
       }
+    }
+  });
+
+  it('só o motorista tem barra inferior, com as rotas e o painel', () => {
+    const bottomBar = (role: (typeof USER_ROLES)[number]): string[] =>
+      NAV_ITEMS[role].filter((item) => item.inBottomBar === true).map((item) => item.href);
+    expect(bottomBar('driver')).toEqual(['/painel', '/minhas-rotas']);
+    for (const role of USER_ROLES.filter((other) => other !== 'driver')) {
+      expect(bottomBar(role)).toEqual([]);
     }
   });
 

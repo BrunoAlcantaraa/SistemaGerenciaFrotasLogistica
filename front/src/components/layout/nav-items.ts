@@ -48,6 +48,9 @@ export const DASHBOARD: NavItem = {
   icon: LayoutDashboard,
 };
 
+// O motorista usa o celular: o painel dele também fica na barra inferior.
+export const DRIVER_DASHBOARD: NavItem = { ...DASHBOARD, inBottomBar: true };
+
 export const VEHICLES: NavItem = {
   label: 'Veículos',
   title: 'Veículos',

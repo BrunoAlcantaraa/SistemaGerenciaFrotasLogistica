@@ -59,7 +59,7 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
   - `components/ui/`: `form-dialog`, `data-table`, `async-content`/`async-value`, `expiry-badge`, `info-item`, `stat-card` (com `hint`), `tabs`; `row-actions` aceita `leading` (ação extra) e `canEdit`.
   - `features/documents`: `DocumentsDialog` + `useDocumentsDialog` + `DocumentsButton`, para pôr documentos em outra entidade.
   - `components/layout/brand-mark.tsx`: o logo em SVG (`currentColor`); `app/icon.svg` é o mesmo desenho no selo âmbar, como ícone da aba.
-  - O `/painel` compõe as seções: `IndicatorsSection` (gestor e admin) e `AlertsSection` (com o operador).
+  - O `/painel` compõe as seções: `RoleDashboard` (motorista e mecânico, em `features/dashboard`), `IndicatorsSection` (gestor e admin) e `AlertsSection` (com o operador).
   - `lib/csv.ts` + `lib/download.ts`: CSV gerado no navegador (usado em `features/reports/utils/report-csv.ts`).
 
 ## Depois da entrega
