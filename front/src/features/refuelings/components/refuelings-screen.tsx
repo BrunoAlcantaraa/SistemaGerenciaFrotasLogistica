@@ -10,7 +10,7 @@ import { useRefuelingsList } from '../hooks/use-refuelings-list';
 import { refuelingTotals } from '../utils/refueling-values';
 import { REFUELING_COLUMNS } from './refueling-columns';
 import { RefuelingsFilters } from './refuelings-filters';
-import { StatCard } from './stat-card';
+import { StatCard } from '@/components/ui/stat-card';
 
 const litersFormatter = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 

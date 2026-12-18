@@ -1,99 +1,23 @@
-import {
-  Fuel,
-  IdCard,
-  LayoutDashboard,
-  MapPinned,
-  Package,
-  Route,
-  Truck,
-  Users,
-  Warehouse,
-  Wrench,
-  type LucideIcon,
-} from 'lucide-react';
 import { USER_ROLES, type UserRole } from '@/lib/roles';
+import {
+  DASHBOARD,
+  DELIVERIES,
+  DISTRIBUTION_CENTERS,
+  DRIVERS,
+  MAINTENANCES,
+  MY_ROUTES,
+  REFUELINGS,
+  REPORTS,
+  ROUTES,
+  TRACKING,
+  USERS,
+  VEHICLES,
+  type NavItem,
+} from './nav-items';
 
-export type NavItem = {
-  // Sidebar e, quando não há tabLabel, a barra inferior.
-  label: string;
-  // Rótulo curto só da barra inferior.
-  tabLabel?: string;
-  // Folha do breadcrumb e título do cabeçalho mobile.
-  title: string;
-  href: string;
-  icon: LucideIcon;
-  // Rotas filhas que mantêm o item ativo sem estar sob o href.
-  extraPrefixes?: readonly string[];
-  // Itens que também aparecem na barra inferior (celular do motorista).
-  inBottomBar?: boolean;
-};
+export type { NavItem } from './nav-items';
 
 export const LOGIN_PATH = '/login';
-
-const DASHBOARD: NavItem = {
-  label: 'Painel',
-  title: 'Painel',
-  href: '/painel',
-  icon: LayoutDashboard,
-};
-
-const VEHICLES: NavItem = { label: 'Veículos', title: 'Veículos', href: '/veiculos', icon: Truck };
-
-const DRIVERS: NavItem = {
-  label: 'Motoristas',
-  title: 'Motoristas',
-  href: '/motoristas',
-  icon: IdCard,
-};
-
-const DISTRIBUTION_CENTERS: NavItem = {
-  label: 'Centros de distribuição',
-  tabLabel: 'Centros',
-  title: 'Centros de distribuição',
-  href: '/centros',
-  icon: Warehouse,
-};
-
-const USERS: NavItem = { label: 'Usuários', title: 'Usuários', href: '/usuarios', icon: Users };
-
-const ROUTES: NavItem = { label: 'Rotas', title: 'Rotas', href: '/rotas', icon: Route };
-
-const DELIVERIES: NavItem = {
-  label: 'Entregas',
-  title: 'Entregas',
-  href: '/entregas',
-  icon: Package,
-};
-
-const TRACKING: NavItem = {
-  label: 'Rastreamento',
-  title: 'Rastreamento',
-  href: '/rastreamento',
-  icon: MapPinned,
-};
-
-const MAINTENANCES: NavItem = {
-  label: 'Manutenções',
-  title: 'Manutenções',
-  href: '/manutencoes',
-  icon: Wrench,
-};
-
-const REFUELINGS: NavItem = {
-  label: 'Abastecimentos',
-  title: 'Abastecimentos',
-  href: '/abastecimentos',
-  icon: Fuel,
-};
-
-const MY_ROUTES: NavItem = {
-  label: 'Minhas rotas',
-  tabLabel: 'Rotas',
-  title: 'Minhas rotas',
-  href: '/minhas-rotas',
-  icon: Route,
-  inBottomBar: true,
-};
 
 // Cada módulo novo acrescenta aqui os itens dos papéis que o usam.
 export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
@@ -105,6 +29,7 @@ export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
     VEHICLES,
     MAINTENANCES,
     REFUELINGS,
+    REPORTS,
     DRIVERS,
     DISTRIBUTION_CENTERS,
     USERS,
@@ -117,6 +42,7 @@ export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
     VEHICLES,
     MAINTENANCES,
     REFUELINGS,
+    REPORTS,
     DRIVERS,
     DISTRIBUTION_CENTERS,
   ],
@@ -145,6 +71,7 @@ const ROUTE_ACCESS: readonly RouteAccess[] = [
   { prefix: '/rastreamento', roles: PLANNERS },
   { prefix: '/manutencoes', roles: ['admin', 'fleet_manager', 'mechanic'] },
   { prefix: '/abastecimentos', roles: ['admin', 'fleet_manager'] },
+  { prefix: '/relatorios', roles: ['admin', 'fleet_manager'] },
   { prefix: '/minhas-rotas', roles: ['driver'] },
 ];
 
