@@ -2,7 +2,7 @@
 
 Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fase.**
 
-Última atualização: 18/12/2026, depois do merge da fase 6. Entrega: **18/12/2026, até 23:59**.
+Última atualização: 18/12/2026, depois do merge da fase 7 (todas as fases concluídas). Entrega: **18/12/2026, até 23:59**.
 
 ## Situação
 
@@ -15,7 +15,7 @@ Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fa
 | 4    | refuelings, maintenances (serviços do mecânico)          | 7, 8, 9 | concluída |
 | 5    | documents (upload) e alerts                              | 10, 13  | concluída |
 | 6    | reports (indicadores e relatórios com CSV)               | 11, 12  | concluída |
-| 7    | Dockerfiles, migration inicial, README final, seed final | —       | a fazer   |
+| 7    | Dockerfiles, migration inicial, README final, seed final | —       | concluída |
 
 Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 6.
 
@@ -46,6 +46,8 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
 - `DriversScreen` estava no limite de 80 linhas: ações de linha e painel do formulário viraram componentes (`driver-row-actions`, `driver-form-panel`).
 - SQL cru (`dataSource.query`) volta como `any`: atribua a `unknown` e leia com `rowsOf`/`numberAt`/`stringAt` (`common/database/raw-rows.ts`). `COUNT` e `SUM` de inteiros chegam como texto (bigint). Coluna `date` e enum: use `::text` no SQL.
 - `nav-config.ts` chegou ao limite de 150 linhas: os itens do menu ficam em `nav-items.ts`.
+- Migration nova: o `migration:generate` cospe um arquivo que estoura os limites do lint (200 linhas, 60 por função). Mova os comandos para listas num subdiretório (como `migrations/initial-schema/`, que o glob das migrations não carrega) e deixe a classe só percorrê-las.
+- O `docker compose --profile full` usa o mesmo volume do `pnpm dev`: com o banco criado pelo `synchronize`, a migration inicial falha. Para conferir as imagens sem mexer no dev, use outro projeto e outras portas (`docker compose -p frota-check -f docker-compose.yml -f <override com ports: !override> --profile full up`).
 - O seed só roda com o banco vazio. Para recriar: `docker compose down -v && pnpm db:up && pnpm seed` (apaga tudo; derruba o `pnpm dev` da API, que precisa ser reiniciado).
 
 ## Peças reaproveitáveis
@@ -58,6 +60,6 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
   - O `/painel` compõe as seções: `IndicatorsSection` (gestor e admin) e `AlertsSection` (com o operador).
   - `lib/csv.ts` + `lib/download.ts`: CSV gerado no navegador (usado em `features/reports/utils/report-csv.ts`).
 
-## Plano das próximas fases
+## Depois da entrega
 
-**Fase 7:** Dockerfiles do front e do backend (o `docker compose --profile full` já existe), migration inicial gerada das entidades, README final e revisão do seed.
+Todas as fases (0 a 7) estão na `main`. Se houver ajustes, siga a mesma forma de trabalho: branch `fix/…`, `pnpm check`, e2e, merge com `--no-ff`. Em aberto, só o que depende do professor (seção 9 do [`escopo.md`](escopo.md)).
