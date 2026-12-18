@@ -7,7 +7,9 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor.js';
 import { RequestLoggerMiddleware } from './common/middleware/request-logger.middleware.js';
 import { MIGRATIONS_GLOB } from './database/database-paths.js';
+import { AlertsModule } from './modules/alerts/alerts.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { DocumentsModule } from './modules/documents/documents.module.js';
 import { DistributionCentersModule } from './modules/distribution-centers/distribution-centers.module.js';
 import { RoutesModule } from './modules/routes/routes.module.js';
 import { MaintenancesModule } from './modules/maintenances/maintenances.module.js';
@@ -47,6 +49,8 @@ import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
     TrackingModule,
     RefuelingsModule,
     MaintenancesModule,
+    DocumentsModule,
+    AlertsModule,
   ],
   providers: [
     // Registrados via DI (e não em main.ts) para valerem também nos testes e2e.

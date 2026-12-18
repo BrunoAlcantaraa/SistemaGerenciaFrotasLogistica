@@ -5,7 +5,7 @@ import { Delivery } from '../../modules/routes/entities/delivery.entity.js';
 import { Route } from '../../modules/routes/entities/route.entity.js';
 import { DeliveryStatus, RouteStatus } from '../../modules/routes/route-status.js';
 import type { Vehicle } from '../../modules/vehicles/entities/vehicle.entity.js';
-import type { SeedScope } from './seed-context.js';
+import { pick, type SeedScope } from './seed-context.js';
 
 export type SeedFleet = {
   centers: readonly DistributionCenter[];
@@ -40,12 +40,6 @@ const MINUTE = 60_000;
 const at = (day: string, time: string): Date => new Date(`${day}T${time}:00-03:00`);
 const minutesFrom = (now: Date, minutes: number): Date =>
   new Date(now.getTime() + minutes * MINUTE);
-
-function pick<T>(items: readonly T[], index: number): T {
-  const item = items[index];
-  if (item === undefined) throw new Error(`Seed: item ${index} não encontrado`);
-  return item;
-}
 
 /** Ontem, concluída: uma entrega feita com atraso e outra cancelada. */
 function yesterdayRoute({ today }: Clock, fleet: SeedFleet): SeedRoute {

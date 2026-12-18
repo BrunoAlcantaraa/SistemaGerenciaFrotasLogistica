@@ -7,21 +7,23 @@ import { DataTable } from '@/components/ui/data-table';
 import { FormPanel } from '@/components/ui/form-panel';
 import { ListFilters } from '@/components/ui/list-filters';
 import { ManagementLayout } from '@/components/ui/management-layout';
-import { RowActions } from '@/components/ui/row-actions';
+import { DocumentsDialog, useDocumentsDialog } from '@/features/documents';
 import { useHasRole } from '@/lib/use-current-role';
 import { useVehiclesAdmin } from '../hooks/use-vehicles-admin';
 import { VEHICLE_STATUS_OPTIONS } from '../utils/vehicle-filter-options';
 import { VEHICLE_COLUMNS } from './vehicle-columns';
 import { VehicleFormFields } from './vehicle-form-fields';
+import { VehicleRowActions } from './vehicle-row-actions';
 import { VehicleStatusDialog } from './vehicle-status-dialog';
 
 const MANAGER_ROLES = ['admin', 'fleet_manager'] as const;
 
-// Gestor e admin editam; operador e mecânico só consultam.
+// Gestor e admin editam; operador consulta (inclusive os documentos); mecânico só a lista.
 export function VehiclesScreen(): ReactElement {
   const admin = useVehiclesAdmin();
   const { form, toggle } = admin;
   const canManage = useHasRole(MANAGER_ROLES);
+  const documents = useDocumentsDialog();
 
   const panel = form.isOpen ? (
     <FormPanel
@@ -74,13 +76,14 @@ export function VehiclesScreen(): ReactElement {
             getRowId={(vehicle) => vehicle.id}
             selectedId={form.isOpen ? form.editing?.id : undefined}
             actions={
-              canManage
+              documents.canView
                 ? (vehicle) => (
-                    <RowActions
-                      name={vehicle.plate}
-                      isInactive={vehicle.status === 'inactive'}
-                      onEdit={() => form.openEdit(vehicle)}
-                      onToggle={() => toggle.request(vehicle)}
+                    <VehicleRowActions
+                      vehicle={vehicle}
+                      canManage={canManage}
+                      onEdit={form.openEdit}
+                      onToggle={toggle.request}
+                      onDocuments={documents.open}
                     />
                   )
                 : undefined
@@ -89,6 +92,7 @@ export function VehiclesScreen(): ReactElement {
         )}
       </AsyncContent>
       <VehicleStatusDialog toggle={toggle} />
+      <DocumentsDialog owner={documents.owner} onClose={documents.close} />
     </ManagementLayout>
   );
 }

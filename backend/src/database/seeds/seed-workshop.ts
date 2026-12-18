@@ -11,7 +11,7 @@ import type { Route } from '../../modules/routes/entities/route.entity.js';
 import type { User } from '../../modules/users/entities/user.entity.js';
 import { Vehicle } from '../../modules/vehicles/entities/vehicle.entity.js';
 import { VehicleStatus } from '../../modules/vehicles/vehicle-status.js';
-import type { SeedScope } from './seed-context.js';
+import { pick, type SeedScope } from './seed-context.js';
 
 type WorkshopFleet = {
   vehicles: readonly Vehicle[];
@@ -20,12 +20,6 @@ type WorkshopFleet = {
 };
 
 const HOUR = 3_600_000;
-
-function pick<T>(items: readonly T[], index: number): T {
-  const item = items[index];
-  if (item === undefined) throw new Error(`Seed: item ${index} não encontrado`);
-  return item;
-}
 
 /** Abastecimentos nas rotas de ontem e de hoje (carreta BRA2E19). */
 async function seedRefuelings({ manager, now }: SeedScope, fleet: WorkshopFleet): Promise<void> {
