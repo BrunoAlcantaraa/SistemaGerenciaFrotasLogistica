@@ -62,3 +62,41 @@
     @apply outline-2 outline-offset-2 outline-primary;
   }
 }
+
+/* Mapa (Leaflet): marcadores e linhas usam os tokens do tema. */
+@layer components {
+  .map-pin {
+    @apply flex size-7 items-center justify-center rounded-full border-2 border-background text-xs font-bold shadow-lg;
+  }
+  .map-pin--primary {
+    @apply bg-primary text-primary-foreground;
+  }
+  .map-pin--success {
+    @apply bg-success text-background;
+  }
+  .map-pin--warning {
+    @apply bg-warning text-background;
+  }
+  .map-pin--danger {
+    @apply bg-danger text-background;
+  }
+  .map-pin--neutral {
+    @apply bg-muted text-background;
+  }
+  .map-pin--vehicle {
+    @apply size-9 bg-foreground text-background ring-4 ring-primary/50;
+  }
+  .map-line--primary {
+    stroke: var(--primary);
+  }
+  .map-line--muted {
+    stroke: var(--muted);
+  }
+  .leaflet-container {
+    @apply bg-section font-sans;
+  }
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    @apply bg-surface text-foreground;
+  }
+}

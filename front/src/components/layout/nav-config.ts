@@ -1,6 +1,7 @@
 import {
   IdCard,
   LayoutDashboard,
+  MapPinned,
   Package,
   Route,
   Truck,
@@ -62,6 +63,13 @@ const DELIVERIES: NavItem = {
   icon: Package,
 };
 
+const TRACKING: NavItem = {
+  label: 'Rastreamento',
+  title: 'Rastreamento',
+  href: '/rastreamento',
+  icon: MapPinned,
+};
+
 const MY_ROUTES: NavItem = {
   label: 'Minhas rotas',
   tabLabel: 'Rotas',
@@ -73,9 +81,9 @@ const MY_ROUTES: NavItem = {
 
 // Cada módulo novo acrescenta aqui os itens dos papéis que o usam.
 export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
-  admin: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
-  fleet_manager: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
-  operator: [DASHBOARD, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  admin: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
+  fleet_manager: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  operator: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
   driver: [MY_ROUTES, DASHBOARD],
   mechanic: [DASHBOARD, VEHICLES],
 };
@@ -97,6 +105,7 @@ const ROUTE_ACCESS: readonly RouteAccess[] = [
   { prefix: '/usuarios', roles: ['admin'] },
   { prefix: '/rotas', roles: PLANNERS },
   { prefix: '/entregas', roles: PLANNERS },
+  { prefix: '/rastreamento', roles: PLANNERS },
   { prefix: '/minhas-rotas', roles: ['driver'] },
 ];
 
