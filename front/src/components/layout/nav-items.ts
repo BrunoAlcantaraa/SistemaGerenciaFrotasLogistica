@@ -1,6 +1,7 @@
 // Itens do menu; quais papéis veem cada um fica em nav-config.ts.
 import {
   ChartColumn,
+  ClipboardList,
   Fuel,
   IdCard,
   LayoutDashboard,
@@ -10,6 +11,7 @@ import {
   Truck,
   Users,
   Warehouse,
+  Waypoints,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -27,6 +29,16 @@ export type NavItem = {
   extraPrefixes?: readonly string[];
   // Itens que também aparecem na barra inferior (celular do motorista).
   inBottomBar?: boolean;
+  // Categoria do menu lateral (ver nav-sections.ts); sem ela, o item fica solto.
+  group?: NavGroupId;
+};
+
+export type NavGroupId = 'operation' | 'fleet' | 'registry';
+
+export const NAV_GROUPS: Readonly<Record<NavGroupId, { label: string; icon: LucideIcon }>> = {
+  operation: { label: 'Operação', icon: Waypoints },
+  fleet: { label: 'Frota', icon: Truck },
+  registry: { label: 'Cadastros', icon: ClipboardList },
 };
 
 export const DASHBOARD: NavItem = {
@@ -41,6 +53,7 @@ export const VEHICLES: NavItem = {
   title: 'Veículos',
   href: '/veiculos',
   icon: Truck,
+  group: 'fleet',
 };
 
 export const DRIVERS: NavItem = {
@@ -48,6 +61,7 @@ export const DRIVERS: NavItem = {
   title: 'Motoristas',
   href: '/motoristas',
   icon: IdCard,
+  group: 'registry',
 };
 
 export const DISTRIBUTION_CENTERS: NavItem = {
@@ -56,6 +70,7 @@ export const DISTRIBUTION_CENTERS: NavItem = {
   title: 'Centros de distribuição',
   href: '/centros',
   icon: Warehouse,
+  group: 'registry',
 };
 
 export const USERS: NavItem = {
@@ -63,15 +78,23 @@ export const USERS: NavItem = {
   title: 'Usuários',
   href: '/usuarios',
   icon: Users,
+  group: 'registry',
 };
 
-export const ROUTES: NavItem = { label: 'Rotas', title: 'Rotas', href: '/rotas', icon: Route };
+export const ROUTES: NavItem = {
+  label: 'Rotas',
+  title: 'Rotas',
+  href: '/rotas',
+  icon: Route,
+  group: 'operation',
+};
 
 export const DELIVERIES: NavItem = {
   label: 'Entregas',
   title: 'Entregas',
   href: '/entregas',
   icon: Package,
+  group: 'operation',
 };
 
 export const TRACKING: NavItem = {
@@ -79,6 +102,7 @@ export const TRACKING: NavItem = {
   title: 'Rastreamento',
   href: '/rastreamento',
   icon: MapPinned,
+  group: 'operation',
 };
 
 export const MAINTENANCES: NavItem = {
@@ -86,6 +110,7 @@ export const MAINTENANCES: NavItem = {
   title: 'Manutenções',
   href: '/manutencoes',
   icon: Wrench,
+  group: 'fleet',
 };
 
 export const REFUELINGS: NavItem = {
@@ -93,6 +118,7 @@ export const REFUELINGS: NavItem = {
   title: 'Abastecimentos',
   href: '/abastecimentos',
   icon: Fuel,
+  group: 'fleet',
 };
 
 export const REPORTS: NavItem = {

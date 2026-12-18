@@ -40,6 +40,7 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
 - `Date.now()` no render quebra `react-hooks/purity`: use `useNow` (`lib/use-now.ts`).
 - `exactOptionalPropertyTypes`: para prop opcional, use spread condicional ou `?? ''`.
 - Uma feature importa outra só pelo `index.ts` dela. Página nova em `app/(app)` precisa entrar no `ROUTE_ACCESS` de `components/layout/nav-config.ts`, senão fica bloqueada para todos.
+- Item novo no menu: defina a categoria (`group`) em `nav-items.ts`. Menus com 7 itens ou mais aparecem agrupados (Operação, Frota, Cadastros) pela `buildNavSections`; categoria com um item só para o papel vira item solto.
 - Erros do `FileInterceptor` (multer) vêm em inglês: o `UploadErrorsInterceptor` de `documents` os traduz e precisa vir **antes** dele em `@UseInterceptors`.
 - Zod: `refine` com predicado de tipo (`(file) => file !== null`) estreita a **saída** do schema, e o `useForm` deixa de aceitar o tipo. Use `superRefine` quando entrada e saída precisam ser iguais.
 - Diálogo de confirmação aberto a partir de outro diálogo: renderize como **irmão** (não filho), senão o Esc e o Tab de um passam pelo outro (eventos de portal sobem pela árvore do React).

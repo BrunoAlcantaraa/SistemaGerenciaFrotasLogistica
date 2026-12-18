@@ -7,9 +7,16 @@ type SidebarItemProps = {
   item: NavItem;
   isActive: boolean;
   onNavigate: () => void;
+  // Dentro de uma categoria o ícone fica no título dela; o item aparece só com o nome.
+  showIcon?: boolean | undefined;
 };
 
-export function SidebarItem({ item, isActive, onNavigate }: SidebarItemProps): ReactElement {
+export function SidebarItem({
+  item,
+  isActive,
+  onNavigate,
+  showIcon = true,
+}: SidebarItemProps): ReactElement {
   const Icon = item.icon;
 
   return (
@@ -25,7 +32,9 @@ export function SidebarItem({ item, isActive, onNavigate }: SidebarItemProps): R
             : 'font-medium text-muted hover:text-foreground',
         )}
       >
-        <Icon aria-hidden className={cn('size-4 shrink-0', isActive && 'text-primary')} />
+        {showIcon ? (
+          <Icon aria-hidden className={cn('size-4 shrink-0', isActive && 'text-primary')} />
+        ) : null}
         {item.label}
       </Link>
     </li>
