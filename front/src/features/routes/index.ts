@@ -5,3 +5,6 @@ export { RouteFormScreen } from './components/route-form-screen';
 export { RoutesScreen } from './components/routes-screen';
 export { ROUTE_STATUSES, type RouteStatus } from './schemas/route-schema';
 export { ROUTE_STATUS_LABEL, ROUTE_STATUS_TONE } from './utils/route-labels';
+export { MyRouteCard } from './components/my-route-card';
+export type { Delivery, Route } from './schemas/route-schema';
+export { listMyRoutes } from './services/routes-service';

@@ -31,6 +31,15 @@ describe('nav-config', () => {
     }
   });
 
+  it('só o motorista tem barra inferior, com as rotas e o painel', () => {
+    const bottomBar = (role: (typeof USER_ROLES)[number]): string[] =>
+      NAV_ITEMS[role].filter((item) => item.inBottomBar === true).map((item) => item.href);
+    expect(bottomBar('driver')).toEqual(['/minhas-rotas', '/painel']);
+    for (const role of USER_ROLES.filter((other) => other !== 'driver')) {
+      expect(bottomBar(role)).toEqual([]);
+    }
+  });
+
   it('marca o item pelo prefixo da rota', () => {
     expect(findActiveNavItem(NAV_ITEMS.admin, '/painel')?.label).toBe('Painel');
     expect(findActiveNavItem(NAV_ITEMS.admin, '/outra')).toBeUndefined();

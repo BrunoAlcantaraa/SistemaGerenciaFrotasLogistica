@@ -19,6 +19,11 @@ export function listRefuelings(filters: RefuelingFilters): Promise<Refueling[]> 
   return api.get('/refuelings', z.array(refuelingSchema), filters);
 }
 
+/** Abastecimentos do motorista logado, do mais recente ao mais antigo. */
+export function listMyRefuelings(): Promise<Refueling[]> {
+  return api.get('/refuelings/mine', z.array(refuelingSchema));
+}
+
 export function createRefueling(payload: RefuelingPayload): Promise<Refueling> {
   return api.post('/refuelings', refuelingSchema, payload);
 }
