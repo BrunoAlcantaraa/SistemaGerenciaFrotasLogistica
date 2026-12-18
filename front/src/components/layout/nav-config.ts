@@ -1,4 +1,5 @@
 import {
+  Fuel,
   IdCard,
   LayoutDashboard,
   MapPinned,
@@ -7,6 +8,7 @@ import {
   Truck,
   Users,
   Warehouse,
+  Wrench,
   type LucideIcon,
 } from 'lucide-react';
 import { USER_ROLES, type UserRole } from '@/lib/roles';
@@ -70,6 +72,20 @@ const TRACKING: NavItem = {
   icon: MapPinned,
 };
 
+const MAINTENANCES: NavItem = {
+  label: 'Manutenções',
+  title: 'Manutenções',
+  href: '/manutencoes',
+  icon: Wrench,
+};
+
+const REFUELINGS: NavItem = {
+  label: 'Abastecimentos',
+  title: 'Abastecimentos',
+  href: '/abastecimentos',
+  icon: Fuel,
+};
+
 const MY_ROUTES: NavItem = {
   label: 'Minhas rotas',
   tabLabel: 'Rotas',
@@ -81,11 +97,32 @@ const MY_ROUTES: NavItem = {
 
 // Cada módulo novo acrescenta aqui os itens dos papéis que o usam.
 export const NAV_ITEMS: Record<UserRole, readonly NavItem[]> = {
-  admin: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS, USERS],
-  fleet_manager: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
+  admin: [
+    DASHBOARD,
+    TRACKING,
+    ROUTES,
+    DELIVERIES,
+    VEHICLES,
+    MAINTENANCES,
+    REFUELINGS,
+    DRIVERS,
+    DISTRIBUTION_CENTERS,
+    USERS,
+  ],
+  fleet_manager: [
+    DASHBOARD,
+    TRACKING,
+    ROUTES,
+    DELIVERIES,
+    VEHICLES,
+    MAINTENANCES,
+    REFUELINGS,
+    DRIVERS,
+    DISTRIBUTION_CENTERS,
+  ],
   operator: [DASHBOARD, TRACKING, ROUTES, DELIVERIES, VEHICLES, DRIVERS, DISTRIBUTION_CENTERS],
   driver: [MY_ROUTES, DASHBOARD],
-  mechanic: [DASHBOARD, VEHICLES],
+  mechanic: [MAINTENANCES, DASHBOARD, VEHICLES],
 };
 
 type RouteAccess = {
@@ -106,6 +143,8 @@ const ROUTE_ACCESS: readonly RouteAccess[] = [
   { prefix: '/rotas', roles: PLANNERS },
   { prefix: '/entregas', roles: PLANNERS },
   { prefix: '/rastreamento', roles: PLANNERS },
+  { prefix: '/manutencoes', roles: ['admin', 'fleet_manager', 'mechanic'] },
+  { prefix: '/abastecimentos', roles: ['admin', 'fleet_manager'] },
   { prefix: '/minhas-rotas', roles: ['driver'] },
 ];
 

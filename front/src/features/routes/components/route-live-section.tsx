@@ -1,18 +1,21 @@
 'use client';
 
 import type { ReactElement } from 'react';
+import { RefuelingCard } from '@/features/refuelings';
 import { LocationShareCard, RouteMap } from '@/features/tracking';
 import type { Route } from '../schemas/route-schema';
 import type { RouteViewer } from '../utils/route-permissions';
 
 type RouteLiveSectionProps = { route: Route; viewer: RouteViewer };
 
-// Mapa da rota (plano + trajeto) e, para o motorista em rota, o envio da localização (RF5).
+// Mapa da rota (plano + trajeto) e, para o motorista em rota, localização (RF5) e abastecimento (RF7).
 export function RouteLiveSection({ route, viewer }: RouteLiveSectionProps): ReactElement {
   const isLive = route.status === 'in_progress';
+  const isDriving = viewer === 'driver' && isLive;
   return (
     <section aria-label="Mapa da rota" className="flex flex-col gap-3">
-      {viewer === 'driver' && isLive ? <LocationShareCard /> : null}
+      {isDriving ? <LocationShareCard /> : null}
+      {isDriving ? <RefuelingCard /> : null}
       <RouteMap
         routeId={route.id}
         origin={route.origin}
