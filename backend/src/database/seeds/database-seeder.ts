@@ -6,6 +6,7 @@ import type { SeedScope } from './seed-context.js';
 import { seedDistributionCenters } from './seed-distribution-centers.js';
 import { seedDocuments } from './seed-documents.js';
 import { seedDrivers } from './seed-drivers.js';
+import { seedHistory } from './seed-history.js';
 import { hashSeedPassword, seedUsers } from './seed-users.js';
 import { seedRoutes } from './seed-routes.js';
 import { seedVehicles } from './seed-vehicles.js';
@@ -35,6 +36,8 @@ export class DatabaseSeeder {
       const drivers = await seedDrivers(scope, passwordHash);
       const vehicles = await seedVehicles(scope);
       const centers = await seedDistributionCenters(scope);
+      // O histórico vem antes: as rotas antigas ficam com os códigos menores (RT-0001…).
+      await seedHistory(scope, { centers, vehicles, drivers });
       const routes = await seedRoutes(scope, { centers, vehicles, drivers });
       await seedWorkshop(scope, { vehicles, routes, staff });
       await seedDocuments(scope, { vehicles, drivers, staff });

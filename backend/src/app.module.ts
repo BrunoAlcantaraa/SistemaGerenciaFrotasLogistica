@@ -11,6 +11,7 @@ import { AlertsModule } from './modules/alerts/alerts.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
 import { DistributionCentersModule } from './modules/distribution-centers/distribution-centers.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 import { RoutesModule } from './modules/routes/routes.module.js';
 import { MaintenancesModule } from './modules/maintenances/maintenances.module.js';
 import { RefuelingsModule } from './modules/refuelings/refuelings.module.js';
@@ -51,6 +52,7 @@ import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
     MaintenancesModule,
     DocumentsModule,
     AlertsModule,
+    ReportsModule,
   ],
   providers: [
     // Registrados via DI (e não em main.ts) para valerem também nos testes e2e.
