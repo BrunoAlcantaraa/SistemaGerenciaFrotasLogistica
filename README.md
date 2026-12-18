@@ -24,7 +24,7 @@ Trabalho de recuperação da disciplina de Programação Web — UTFPR, campus S
 │   └── test/                 # e2e (supertest + PostgreSQL)
 ├── front/                    # interface web (Next.js) — @frota/front
 │   └── src/features/<feature>/  # components, hooks, schemas, services, utils
-├── docs/                     # enunciado, escopo, guia de padrões e progresso
+├── docs/                     # enunciado e escopo
 └── docker-compose.yml        # banco; com --profile full, também API e front
 ```
 

@@ -1,6 +1,6 @@
 # Escopo — Alcantara Transportes
 
-Sistema de gerenciamento de frotas e logística, trabalho de recuperação de Web (UTFPR, Santa Helena). Base: [`ENUNCIADO DA RECUPERAÇÃO.pdf`](ENUNCIADO%20DA%20RECUPERA%C3%87%C3%83O.pdf). Padrões de código: [`guia-padroes-projeto.md`](guia-padroes-projeto.md).
+Sistema de gerenciamento de frotas e logística, trabalho de recuperação de Web (UTFPR, Santa Helena). Base: [`ENUNCIADO DA RECUPERAÇÃO.pdf`](ENUNCIADO%20DA%20RECUPERA%C3%87%C3%83O.pdf).
 
 > **Status: implementado.** Todas as decisões abaixo foram fechadas e o sistema cobre os 13 RFs.
 
@@ -12,7 +12,7 @@ Uma aplicação web para uma empresa de transportes controlar a frota (veículos
 
 ## 2. Requisitos técnicos
 
-Herdados do escopo do trabalho final (guia, seção 1):
+Herdados do escopo do trabalho final da disciplina:
 
 - API REST com métodos, params, query params e status codes adequados.
 - DTOs com `class-validator`, middleware de log, respostas padronizadas de sucesso e erro (interceptor e filtro globais).
