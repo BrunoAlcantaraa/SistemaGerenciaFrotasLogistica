@@ -2,7 +2,7 @@
 
 Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fase.**
 
-Última atualização: 18/12/2026, depois do merge da fase 4. Entrega: **18/12/2026, até 23:59**.
+Última atualização: 18/12/2026, depois do merge da fase 5. Entrega: **18/12/2026, até 23:59**.
 
 ## Situação
 
@@ -13,7 +13,7 @@ Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fa
 | 2    | routes, deliveries                                       | 4, 6    | concluída |
 | 3    | tracking (mapa Leaflet, polling 10 s, `pnpm simulate`)   | 5       | concluída |
 | 4    | refuelings, maintenances (serviços do mecânico)          | 7, 8, 9 | concluída |
-| 5    | documents (upload) e alerts                              | 10, 13  | a fazer   |
+| 5    | documents (upload) e alerts                              | 10, 13  | concluída |
 | 6    | reports (indicadores e relatórios com CSV)               | 11, 12  | a fazer   |
 | 7    | Dockerfiles, migration inicial, README final, seed final | —       | a fazer   |
 
@@ -40,26 +40,27 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
 - `Date.now()` no render quebra `react-hooks/purity`: use `useNow` (`lib/use-now.ts`).
 - `exactOptionalPropertyTypes`: para prop opcional, use spread condicional ou `?? ''`.
 - Uma feature importa outra só pelo `index.ts` dela. Página nova em `app/(app)` precisa entrar no `ROUTE_ACCESS` de `components/layout/nav-config.ts`, senão fica bloqueada para todos.
+- Erros do `FileInterceptor` (multer) vêm em inglês: o `UploadErrorsInterceptor` de `documents` os traduz e precisa vir **antes** dele em `@UseInterceptors`.
+- Zod: `refine` com predicado de tipo (`(file) => file !== null`) estreita a **saída** do schema, e o `useForm` deixa de aceitar o tipo. Use `superRefine` quando entrada e saída precisam ser iguais.
+- Diálogo de confirmação aberto a partir de outro diálogo: renderize como **irmão** (não filho), senão o Esc e o Tab de um passam pelo outro (eventos de portal sobem pela árvore do React).
+- `DriversScreen` estava no limite de 80 linhas: ações de linha e painel do formulário viraram componentes (`driver-row-actions`, `driver-form-panel`).
 - O seed só roda com o banco vazio. Para recriar: `docker compose down -v && pnpm db:up && pnpm seed` (apaga tudo; derruba o `pnpm dev` da API, que precisa ser reiniciado).
 
 ## Peças reaproveitáveis
 
-- Backend: `test/support/fleet-fixtures.ts` (centro, caminhão, rota e login por papel para o e2e); `PLANNERS` exportado do controller de rotas.
+- Backend: `test/support/fleet-fixtures.ts` (centro, caminhão, rota e login por papel para o e2e; o `Caller` aceita `delete`); `PLANNERS` exportado do controller de rotas; `pick` do seed em `seed-context.ts`; `alert-rules.ts` (regras puras de vencimento).
 - Front:
   - `lib/`: `money.ts` (reais ↔ centavos), `use-entity-form` (formulário em painel ou diálogo), `use-confirm-action` e `use-reason-action`, `use-polling`, `expiry.ts`.
-  - `components/ui/`: `form-dialog`, `data-table`, `async-content`/`async-value`, `expiry-badge`, `info-item`.
+  - `components/ui/`: `form-dialog`, `data-table`, `async-content`/`async-value`, `expiry-badge`, `info-item`; `row-actions` aceita `leading` (ação extra) e `canEdit`.
+  - `features/documents`: `DocumentsDialog` + `useDocumentsDialog` + `DocumentsButton`, para pôr documentos em outra entidade.
   - `features/refuelings/components/stat-card.tsx`: cartão de número, que serve para os indicadores. Se outra feature for usá-lo, mova para `components/ui`.
+  - O `/painel` compõe as seções (`AlertsSection` hoje); os indicadores da fase 6 entram ao lado.
 
 ## Plano das próximas fases
 
-**Fase 5 (RF10, RF13)**
-
-- `documents`: entidade com dono **veículo ou motorista** (duas FKs opcionais, com um `CHECK` de que só uma está preenchida), tipo (CRLV, apólice, CNH, outro), arquivo `bytea`, MIME, tamanho e validade opcional. Upload `multipart` com `FileInterceptor` do Nest, aceitando só PDF/JPG/PNG de até 5 MB. Download com `StreamableFile` e `Content-Disposition`. Exclusão por gestor/admin. No front: seção "Documentos" nos detalhes ou nas linhas de veículo e motorista. O `api-client` vai precisar de um método para `FormData` e de outro para baixar um blob.
-- `alerts`: `GET /alerts`, calculado na consulta, sem tabela. Cobre CNH, seguro, licenciamento, revisão (por data ou por km: hodômetro ≥ km da revisão) e documentos vencidos ou que vencem em até 30 dias. Cada alerta traz o tipo, o alvo, o vencimento e a gravidade (vencido ou a vencer). No front: o painel (`/painel`) mostra a lista de alertas.
-
 **Fase 6 (RF11, RF12)**
 
-- `GET /reports/indicators`: disponibilidade da frota, entregas no prazo (%), consumo médio (km/l, pelos abastecimentos), custo por km e veículos em manutenção. Vai no `/painel` com o `StatCard`.
+- `GET /reports/indicators`: disponibilidade da frota, entregas no prazo (%), consumo médio (km/l, pelos abastecimentos), custo por km e veículos em manutenção. Vai no `/painel`, acima dos alertas, com o `StatCard`.
 - Relatórios com período (`from` e `to`):
   - operacional: entregas por status e por rota;
   - financeiro: combustível e manutenção por veículo;

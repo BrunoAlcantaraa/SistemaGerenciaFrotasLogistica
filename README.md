@@ -43,11 +43,11 @@ Todos com a senha `frota123`:
 | --------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
 | `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                                                           |
 | `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros; agenda manutenções; abastecimentos |
-| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas e centros                                    |
+| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas (e documentos), centros e alertas            |
 | `mecanico@frota.dev`  | Mecânico           | manutenções: inicia, registra serviços e custos, conclui                                     |
 | `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, registra abastecimento, encerra                      |
 
-O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), abastecimentos e três manutenções (agendada, em andamento e concluída com serviços), para os alertas e atrasos aparecerem.
+O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer, quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), abastecimentos, três manutenções (agendada, em andamento e concluída com serviços) e quatro documentos anexados (um deles vencido), para os alertas e atrasos aparecerem.
 
 Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento): `docker compose down -v && pnpm db:up && pnpm seed`.
 
@@ -71,6 +71,11 @@ O simulador entra como o motorista, inicia a rota do dia se ainda estiver planej
 - O motorista registra o abastecimento (litros, valor, hodômetro e posto) no detalhe da rota **em andamento**; o hodômetro do veículo é atualizado. Gestor e admin veem tudo em **Abastecimentos**, com filtro por veículo e período e os totais (litros, gasto, preço médio).
 - Gestor e admin agendam manutenções (preventiva ou corretiva) em **Manutenções**. Ao iniciar, o veículo fica "em manutenção" e não pode ser escalado em rotas; ao concluir, volta a ficar disponível.
 - Só o mecânico registra os serviços (descrição e custo), com a manutenção em andamento; o custo total aparece no detalhe.
+
+### Documentos e alertas (RF10, RF13)
+
+- Em **Veículos** e **Motoristas**, o botão de pasta de cada linha abre os documentos. Gestor e admin anexam PDF, JPG ou PNG de até 5 MB (CRLV e apólice no veículo, CNH no motorista, "outro" nos dois), com validade opcional, e excluem. O operador só consulta. O arquivo fica no banco (`bytea`); o formato é conferido pelo conteúdo, não pela extensão.
+- O **Painel** de admin, gestor e operador lista os alertas: CNH, seguro, licenciamento, revisão (pela data ou ao chegar a 1.000 km da quilometragem da revisão) e documentos anexados, vencidos ou que vencem em até 30 dias. Os alertas são calculados a cada consulta (não há tabela nem agendador), então refletem na hora qualquer mudança de data ou de hodômetro. Veículo inativo e motorista desativado não geram alerta.
 
 ## Verificações
 
