@@ -2,7 +2,7 @@
 
 Sistema de gerenciamento de frotas e logística, trabalho de recuperação de Web (UTFPR, Santa Helena). Base: [`ENUNCIADO DA RECUPERAÇÃO.pdf`](ENUNCIADO%20DA%20RECUPERA%C3%87%C3%83O.pdf). Padrões de código: [`guia-padroes-projeto.md`](guia-padroes-projeto.md).
 
-> **Status: rascunho.** Itens marcados com **(proposto)** ainda podem mudar; os marcados com **(decidido)** já foram fechados.
+> **Status: implementado.** Todas as decisões abaixo foram fechadas e o sistema cobre os 13 RFs.
 
 ---
 
@@ -50,7 +50,7 @@ Herdados do escopo do trabalho final (guia, seção 1):
 
 Não há cadastro público: só o admin cria contas (RF1 fala de autenticação, não de cadastro).
 
-## 5. Entidades (proposto)
+## 5. Entidades
 
 | Entidade             | Campos principais                                                                                                                                                                     |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ Cada fase fecha com `pnpm check` verde e merge na `main`. Se o prazo apertar, as
 ## 9. Prazo e situação
 
 - **Entrega: 18/12/2026, até 23:59.** Layout livre (sem protótipo).
-- Fases 0, 1 e 2 concluídas em 17/12; fases 3, 4, 5 e 6 em 18/12.
+- Fases 0, 1 e 2 concluídas em 17/12; fases 3 a 7 em 18/12.
 
 Em aberto:
 

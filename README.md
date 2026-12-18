@@ -17,10 +17,15 @@ Trabalho de recuperação da disciplina de Programação Web — UTFPR, campus S
 ## Estrutura
 
 ```
-├── backend/     # API REST (NestJS) — @frota/backend
-├── front/       # interface web (Next.js) — @frota/front
-├── docs/        # enunciado, escopo e guia de padrões
-└── docker-compose.yml
+├── backend/                  # API REST (NestJS) — @frota/backend
+│   ├── src/common/           # filtro, interceptor, middleware de log, guards, decorators, relógio
+│   ├── src/modules/<módulo>/ # controller → service → repository, DTOs e entidades
+│   ├── src/database/         # migrations e seed
+│   └── test/                 # e2e (supertest + PostgreSQL)
+├── front/                    # interface web (Next.js) — @frota/front
+│   └── src/features/<feature>/  # components, hooks, schemas, services, utils
+├── docs/                     # enunciado, escopo, guia de padrões e progresso
+└── docker-compose.yml        # banco; com --profile full, também API e front
 ```
 
 ## Como rodar
@@ -51,7 +56,35 @@ O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/
 
 Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento): `docker compose down -v && pnpm db:up && pnpm seed`.
 
-Tudo em containers (banco, API e front): `docker compose --profile full up --build`.
+### Tudo em containers
+
+Banco, API e front, com a API em modo de produção (aplica as migrations ao subir):
+
+```bash
+docker compose down -v                    # banco limpo (veja a observação abaixo)
+docker compose --profile full up --build  # front em http://localhost:3000, API em http://localhost:3333/api
+docker compose exec backend node dist/database/seeds/run-seed.js   # dados de exemplo
+```
+
+As portas 3000, 3333 e 5433 precisam estar livres (pare o `pnpm dev` antes). O modo completo usa o mesmo volume do banco de desenvolvimento: se o banco já foi criado pelo `pnpm dev` (pelo `synchronize`), a migration inicial encontra as tabelas prontas e a API não sobe. Por isso o `docker compose down -v` antes, que apaga os dados.
+
+## Funcionalidades
+
+| RF  | Requisito                                               | Onde                                                                          |
+| --- | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 1   | Autenticação antes das operações                        | Tela de login; fora login e `/health`, a API exige sessão (401) e papel (403) |
+| 2   | Gestor cadastra, edita e desativa veículos              | **Veículos** (desativar muda o status; nada é apagado)                        |
+| 3   | Motoristas e habilitações                               | **Motoristas**; CNH vencida ou de categoria errada bloqueia a escala          |
+| 4   | Planejamento e distribuição de rotas                    | **Rotas** (origem, veículo, motorista e entregas ordenadas)                   |
+| 5   | Localização em tempo real                               | **Rastreamento** (mapa) e "Compartilhar localização" do motorista             |
+| 6   | Entregas concluídas, atrasadas e canceladas             | **Entregas** e detalhe da rota; atraso calculado pelo prazo                   |
+| 7   | Motorista registra abastecimentos                       | Detalhe da rota em andamento; **Abastecimentos** para o gestor                |
+| 8   | Manutenções preventivas e corretivas                    | **Manutenções** (agendar, iniciar, concluir)                                  |
+| 9   | Mecânico registra serviços                              | Detalhe da manutenção em andamento                                            |
+| 10  | Alertas de vencimento                                   | **Painel** (CNH, seguro, licenciamento, revisão e documentos)                 |
+| 11  | Indicadores da frota                                    | **Painel** do gestor                                                          |
+| 12  | Relatórios operacionais, financeiros e de produtividade | **Relatórios**, com exportação CSV                                            |
+| 13  | Anexar documentos                                       | Botão de pasta nas linhas de **Veículos** e **Motoristas**                    |
 
 ### Rastreamento (RF5)
 
@@ -82,6 +115,13 @@ O simulador entra como o motorista, inicia a rota do dia se ainda estiver planej
 - O **Painel** de gestor e admin mostra os indicadores dos últimos 30 dias: disponibilidade da frota (ativos ÷ ativos + em manutenção, agora), entregas no prazo, consumo médio, custo por km (combustível + manutenção) e veículos em manutenção.
 - Em **Relatórios**, gestor e admin escolhem o período e a aba: **operacional** (entregas por situação e por rota), **financeiro** (combustível e manutenção por veículo) e **produtividade** (rotas, entregas, pontualidade e km por motorista). **Exportar CSV** baixa a tabela da aba (separador `;` e acentos que o Excel em português abre direto). As agregações são feitas no banco (SQL).
 - Os km saem do hodômetro dos abastecimentos: cada abastecimento mede o trecho desde o anterior do mesmo veículo, e o consumo divide esses km pelos litros desses trechos (método do tanque cheio). Por isso o primeiro abastecimento de um veículo não tem km.
+
+## API, autenticação e banco
+
+- API REST com prefixo `/api`. Toda resposta de sucesso sai como `{ success: true, data }` e todo erro como `{ success: false, error: { statusCode, message, details?, path, timestamp } }` (interceptor e filtro globais). Um middleware loga método, URL, status e duração de cada requisição.
+- Entrada validada por DTO com `class-validator` (mensagens em português); camadas controller → service → repository, com as regras no service.
+- Login com senha em bcrypt e JWT gravado em cookie `httpOnly` (`SameSite=Lax`, `Secure` em produção). Sem sessão, 401; papel sem permissão, 403. O login aceita 5 tentativas por minuto por IP (429). Não há cadastro público: o admin cria as contas.
+- Desenvolvimento e e2e criam o schema pelas entidades (`synchronize`); produção aplica as migrations ao subir (`src/database/migrations`). Mudou uma entidade? Gere a migration com `pnpm --filter @frota/backend migration:generate src/database/migrations/NomeDaMudanca`.
 
 ## Verificações
 
