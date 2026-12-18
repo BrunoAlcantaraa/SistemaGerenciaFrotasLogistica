@@ -112,10 +112,9 @@ Cada fase fecha com `pnpm check` verde e merge na `main`. Se o prazo apertar, as
 ## 9. Prazo e situação
 
 - **Entrega: 18/12/2026, até 23:59.** Layout livre (sem protótipo).
-- Fases 0, 1 e 2 concluídas em 17/12; fase 3 em 18/12.
+- Fases 0, 1 e 2 concluídas em 17/12; fases 3 e 4 em 18/12.
 
 Em aberto:
 
 - Forma de apresentação (vídeo, ao vivo, só repositório?).
 - O professor aceita PostgreSQL no lugar de SQLite? (Já decidido usar; confirmar só se ele exigir SQLite.)
-- Leaflet + OpenStreetMap como serviço de mapas: confirmar a escolha.

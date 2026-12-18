@@ -39,15 +39,15 @@ pnpm dev                 # front em http://localhost:3000, API em http://localho
 
 Todos com a senha `frota123`:
 
-| E-mail                | Papel              | O que acessa                                              |
-| --------------------- | ------------------ | --------------------------------------------------------- |
-| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                        |
-| `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros  |
-| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas e centros |
-| `mecanico@frota.dev`  | Mecânico           | consulta veículos                                         |
-| `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, encerra           |
+| E-mail                | Papel              | O que acessa                                                                                 |
+| --------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                                                           |
+| `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros; agenda manutenções; abastecimentos |
+| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas e centros                                    |
+| `mecanico@frota.dev`  | Mecânico           | manutenções: inicia, registra serviços e custos, conclui                                     |
+| `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, registra abastecimento, encerra                      |
 
-O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer e quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), para os alertas e atrasos aparecerem.
+O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), abastecimentos e três manutenções (agendada, em andamento e concluída com serviços), para os alertas e atrasos aparecerem.
 
 Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento): `docker compose down -v && pnpm db:up && pnpm seed`.
 
@@ -65,6 +65,12 @@ pnpm simulate motorista@frota.dev ana.ribeiro@frota.dev   # vários motoristas
 ```
 
 O simulador entra como o motorista, inicia a rota do dia se ainda estiver planejada e envia posições da origem até cada entrega pendente (uma a cada 3 s).
+
+### Abastecimentos e manutenções (RF7, RF8, RF9)
+
+- O motorista registra o abastecimento (litros, valor, hodômetro e posto) no detalhe da rota **em andamento**; o hodômetro do veículo é atualizado. Gestor e admin veem tudo em **Abastecimentos**, com filtro por veículo e período e os totais (litros, gasto, preço médio).
+- Gestor e admin agendam manutenções (preventiva ou corretiva) em **Manutenções**. Ao iniciar, o veículo fica "em manutenção" e não pode ser escalado em rotas; ao concluir, volta a ficar disponível.
+- Só o mecânico registra os serviços (descrição e custo), com a manutenção em andamento; o custo total aparece no detalhe.
 
 ## Verificações
 
