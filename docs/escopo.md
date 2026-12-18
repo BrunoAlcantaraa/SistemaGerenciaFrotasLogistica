@@ -34,7 +34,7 @@ Herdados do escopo do trabalho final (guia, seção 1):
 | Mapa (RF5)               | Leaflet (`react-leaflet`) com tiles do OpenStreetMap: gratuito, sem chave de API        | decidido |
 | Fonte das posições (RF5) | Navegador do motorista (`navigator.geolocation`) + script simulador para a demonstração | decidido |
 | Alertas (RF10)           | Calculados na consulta (sem tabela nem agendador)                                       | decidido |
-| ERP                      | Fora da implementação: relatórios exportados em CSV fazem o papel da integração         | proposto |
+| ERP                      | Fora da implementação: relatórios exportados em CSV fazem o papel da integração         | decidido |
 
 **Por que polling e não WebSocket:** com polling, a tela do mapa chama `GET /tracking/positions` de tempos em tempos e reaproveita tudo o que já existe: o mesmo envelope de resposta, o mesmo guard com cookie e o mesmo tipo de teste e2e. Com WebSocket seria preciso criar um gateway, autenticar o handshake, tratar reconexão e escrever outro tipo de teste. Para atualizar uma posição a cada poucos segundos, o polling atende o requisito com bem menos código.
 
@@ -112,7 +112,7 @@ Cada fase fecha com `pnpm check` verde e merge na `main`. Se o prazo apertar, as
 ## 9. Prazo e situação
 
 - **Entrega: 18/12/2026, até 23:59.** Layout livre (sem protótipo).
-- Fases 0, 1 e 2 concluídas em 17/12; fases 3, 4 e 5 em 18/12.
+- Fases 0, 1 e 2 concluídas em 17/12; fases 3, 4, 5 e 6 em 18/12.
 
 Em aberto:
 

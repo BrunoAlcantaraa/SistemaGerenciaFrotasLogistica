@@ -39,15 +39,15 @@ pnpm dev                 # front em http://localhost:3000, API em http://localho
 
 Todos com a senha `frota123`:
 
-| E-mail                | Papel              | O que acessa                                                                                 |
-| --------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
-| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                                                           |
-| `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros; agenda manutenções; abastecimentos |
-| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas (e documentos), centros e alertas            |
-| `mecanico@frota.dev`  | Mecânico           | manutenções: inicia, registra serviços e custos, conclui                                     |
-| `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, registra abastecimento, encerra                      |
+| E-mail                | Papel              | O que acessa                                                                                                           |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `admin@frota.dev`     | Administrador      | tudo, inclusive usuários e centros                                                                                     |
+| `gestor@frota.dev`    | Gestor de frota    | rotas e entregas; veículos e motoristas (edita); centros; agenda manutenções; abastecimentos; indicadores e relatórios |
+| `operador@frota.dev`  | Operador logístico | rotas e entregas; consulta veículos, motoristas (e documentos), centros e alertas                                      |
+| `mecanico@frota.dev`  | Mecânico           | manutenções: inicia, registra serviços e custos, conclui                                                               |
+| `motorista@frota.dev` | Motorista          | minhas rotas: inicia, conclui entregas, registra abastecimento, encerra                                                |
 
-O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer, quatro rotas (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), abastecimentos, três manutenções (agendada, em andamento e concluída com serviços) e quatro documentos anexados (um deles vencido), para os alertas e atrasos aparecerem.
+O seed também cria motoristas com CNH vencendo e vencida, veículos com seguro/licenciamento a vencer, um histórico de doze viagens concluídas nas últimas semanas (com entregas no prazo, atrasadas e canceladas e um abastecimento por viagem, para os relatórios e indicadores), quatro rotas recentes (uma em andamento do `motorista@frota.dev`, com uma entrega atrasada), abastecimentos, três manutenções (agendada, em andamento e concluída com serviços) e quatro documentos anexados (um deles vencido), para os alertas e atrasos aparecerem.
 
 Para recriar os dados de exemplo do zero (apaga tudo do banco de desenvolvimento): `docker compose down -v && pnpm db:up && pnpm seed`.
 
@@ -77,6 +77,12 @@ O simulador entra como o motorista, inicia a rota do dia se ainda estiver planej
 - Em **Veículos** e **Motoristas**, o botão de pasta de cada linha abre os documentos. Gestor e admin anexam PDF, JPG ou PNG de até 5 MB (CRLV e apólice no veículo, CNH no motorista, "outro" nos dois), com validade opcional, e excluem. O operador só consulta. O arquivo fica no banco (`bytea`); o formato é conferido pelo conteúdo, não pela extensão.
 - O **Painel** de admin, gestor e operador lista os alertas: CNH, seguro, licenciamento, revisão (pela data ou ao chegar a 1.000 km da quilometragem da revisão) e documentos anexados, vencidos ou que vencem em até 30 dias. Os alertas são calculados a cada consulta (não há tabela nem agendador), então refletem na hora qualquer mudança de data ou de hodômetro. Veículo inativo e motorista desativado não geram alerta.
 
+### Indicadores e relatórios (RF11, RF12)
+
+- O **Painel** de gestor e admin mostra os indicadores dos últimos 30 dias: disponibilidade da frota (ativos ÷ ativos + em manutenção, agora), entregas no prazo, consumo médio, custo por km (combustível + manutenção) e veículos em manutenção.
+- Em **Relatórios**, gestor e admin escolhem o período e a aba: **operacional** (entregas por situação e por rota), **financeiro** (combustível e manutenção por veículo) e **produtividade** (rotas, entregas, pontualidade e km por motorista). **Exportar CSV** baixa a tabela da aba (separador `;` e acentos que o Excel em português abre direto). As agregações são feitas no banco (SQL).
+- Os km saem do hodômetro dos abastecimentos: cada abastecimento mede o trecho desde o anterior do mesmo veículo, e o consumo divide esses km pelos litros desses trechos (método do tanque cheio). Por isso o primeiro abastecimento de um veículo não tem km.
+
 ## Verificações
 
 ```bash
@@ -89,4 +95,5 @@ pnpm --filter @frota/backend test:e2e     # e2e do backend (precisa do pnpm db:u
 - **PostgreSQL no lugar do SQLite** do escopo original: o mesmo banco em desenvolvimento, testes e produção, com unicidade e integridade garantidas por constraints do banco.
 - **Porta 5433** para o banco, para não conflitar com outro PostgreSQL local na 5432.
 - **Rastreamento por polling** (a tela consulta as posições a cada poucos segundos) em vez de WebSocket.
+- **Integração com ERP pela exportação CSV** dos relatórios, em vez de uma integração real (fora do escopo).
 - Mais decisões em [`docs/escopo.md`](docs/escopo.md), seção 3.

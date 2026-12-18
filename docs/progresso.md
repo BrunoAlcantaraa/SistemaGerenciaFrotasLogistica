@@ -2,7 +2,7 @@
 
 Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fase.**
 
-Última atualização: 18/12/2026, depois do merge da fase 5. Entrega: **18/12/2026, até 23:59**.
+Última atualização: 18/12/2026, depois do merge da fase 6. Entrega: **18/12/2026, até 23:59**.
 
 ## Situação
 
@@ -14,7 +14,7 @@ Passagem de contexto entre sessões e computadores. **Atualize ao fechar cada fa
 | 3    | tracking (mapa Leaflet, polling 10 s, `pnpm simulate`)   | 5       | concluída |
 | 4    | refuelings, maintenances (serviços do mecânico)          | 7, 8, 9 | concluída |
 | 5    | documents (upload) e alerts                              | 10, 13  | concluída |
-| 6    | reports (indicadores e relatórios com CSV)               | 11, 12  | a fazer   |
+| 6    | reports (indicadores e relatórios com CSV)               | 11, 12  | concluída |
 | 7    | Dockerfiles, migration inicial, README final, seed final | —       | a fazer   |
 
 Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 6.
@@ -44,27 +44,20 @@ Detalhe de cada RF (o que conta como pronto): [`escopo.md`](escopo.md), seção 
 - Zod: `refine` com predicado de tipo (`(file) => file !== null`) estreita a **saída** do schema, e o `useForm` deixa de aceitar o tipo. Use `superRefine` quando entrada e saída precisam ser iguais.
 - Diálogo de confirmação aberto a partir de outro diálogo: renderize como **irmão** (não filho), senão o Esc e o Tab de um passam pelo outro (eventos de portal sobem pela árvore do React).
 - `DriversScreen` estava no limite de 80 linhas: ações de linha e painel do formulário viraram componentes (`driver-row-actions`, `driver-form-panel`).
+- SQL cru (`dataSource.query`) volta como `any`: atribua a `unknown` e leia com `rowsOf`/`numberAt`/`stringAt` (`common/database/raw-rows.ts`). `COUNT` e `SUM` de inteiros chegam como texto (bigint). Coluna `date` e enum: use `::text` no SQL.
+- `nav-config.ts` chegou ao limite de 150 linhas: os itens do menu ficam em `nav-items.ts`.
 - O seed só roda com o banco vazio. Para recriar: `docker compose down -v && pnpm db:up && pnpm seed` (apaga tudo; derruba o `pnpm dev` da API, que precisa ser reiniciado).
 
 ## Peças reaproveitáveis
 
-- Backend: `test/support/fleet-fixtures.ts` (centro, caminhão, rota e login por papel para o e2e; o `Caller` aceita `delete`); `PLANNERS` exportado do controller de rotas; `pick` do seed em `seed-context.ts`; `alert-rules.ts` (regras puras de vencimento).
+- Backend: `test/support/fleet-fixtures.ts` (centro, caminhão, rota e login por papel para o e2e; o `Caller` aceita `delete`); `PLANNERS` exportado do controller de rotas; `pick` do seed em `seed-context.ts`; `alert-rules.ts` (regras puras de vencimento); `reports/fuel-legs.sql.ts` (km entre abastecimentos, base do consumo e do custo por km).
 - Front:
   - `lib/`: `money.ts` (reais ↔ centavos), `use-entity-form` (formulário em painel ou diálogo), `use-confirm-action` e `use-reason-action`, `use-polling`, `expiry.ts`.
-  - `components/ui/`: `form-dialog`, `data-table`, `async-content`/`async-value`, `expiry-badge`, `info-item`; `row-actions` aceita `leading` (ação extra) e `canEdit`.
+  - `components/ui/`: `form-dialog`, `data-table`, `async-content`/`async-value`, `expiry-badge`, `info-item`, `stat-card` (com `hint`), `tabs`; `row-actions` aceita `leading` (ação extra) e `canEdit`.
   - `features/documents`: `DocumentsDialog` + `useDocumentsDialog` + `DocumentsButton`, para pôr documentos em outra entidade.
-  - `features/refuelings/components/stat-card.tsx`: cartão de número, que serve para os indicadores. Se outra feature for usá-lo, mova para `components/ui`.
-  - O `/painel` compõe as seções (`AlertsSection` hoje); os indicadores da fase 6 entram ao lado.
+  - O `/painel` compõe as seções: `IndicatorsSection` (gestor e admin) e `AlertsSection` (com o operador).
+  - `lib/csv.ts` + `lib/download.ts`: CSV gerado no navegador (usado em `features/reports/utils/report-csv.ts`).
 
 ## Plano das próximas fases
-
-**Fase 6 (RF11, RF12)**
-
-- `GET /reports/indicators`: disponibilidade da frota, entregas no prazo (%), consumo médio (km/l, pelos abastecimentos), custo por km e veículos em manutenção. Vai no `/painel`, acima dos alertas, com o `StatCard`.
-- Relatórios com período (`from` e `to`):
-  - operacional: entregas por status e por rota;
-  - financeiro: combustível e manutenção por veículo;
-  - produtividade: entregas e km por motorista.
-- Tela `/relatorios` com abas e botão de exportar CSV (gerado no front).
 
 **Fase 7:** Dockerfiles do front e do backend (o `docker compose --profile full` já existe), migration inicial gerada das entidades, README final e revisão do seed.
