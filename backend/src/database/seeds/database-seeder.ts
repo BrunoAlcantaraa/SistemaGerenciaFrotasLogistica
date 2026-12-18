@@ -6,6 +6,7 @@ import type { SeedScope } from './seed-context.js';
 import { seedDistributionCenters } from './seed-distribution-centers.js';
 import { seedDrivers } from './seed-drivers.js';
 import { hashSeedPassword, seedUsers } from './seed-users.js';
+import { seedRoutes } from './seed-routes.js';
 import { seedVehicles } from './seed-vehicles.js';
 
 export type SeedResult = 'seeded' | 'skipped';
@@ -27,11 +28,12 @@ export class DatabaseSeeder {
     }
     const passwordHash = await hashSeedPassword(this.passwordHasher);
     await this.dataSource.transaction(async (manager) => {
-      const scope: SeedScope = { manager, today: this.clock.today() };
+      const scope: SeedScope = { manager, today: this.clock.today(), now: this.clock.now() };
       await seedUsers(scope, passwordHash);
-      await seedDrivers(scope, passwordHash);
-      await seedVehicles(scope);
-      await seedDistributionCenters(scope);
+      const drivers = await seedDrivers(scope, passwordHash);
+      const vehicles = await seedVehicles(scope);
+      const centers = await seedDistributionCenters(scope);
+      await seedRoutes(scope, { centers, vehicles, drivers });
     });
     return 'seeded';
   }

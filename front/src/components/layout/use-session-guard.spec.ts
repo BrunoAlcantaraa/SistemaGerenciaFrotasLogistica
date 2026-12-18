@@ -52,7 +52,7 @@ describe('useSessionGuard', () => {
 
     const { result } = renderHook(() => useSessionGuard(ADMIN_ROUTE));
 
-    expect(replaceMock).toHaveBeenCalledWith('/painel');
+    expect(replaceMock).toHaveBeenCalledWith('/minhas-rotas');
     expect(toast.error).toHaveBeenCalledTimes(1);
     expect(toast.error).toHaveBeenCalledWith(FORBIDDEN_MESSAGE);
     expect(result.current).toEqual({ status: 'checking' });
