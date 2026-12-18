@@ -8,6 +8,7 @@ import { seedDrivers } from './seed-drivers.js';
 import { hashSeedPassword, seedUsers } from './seed-users.js';
 import { seedRoutes } from './seed-routes.js';
 import { seedVehicles } from './seed-vehicles.js';
+import { seedWorkshop } from './seed-workshop.js';
 
 export type SeedResult = 'seeded' | 'skipped';
 
@@ -29,11 +30,12 @@ export class DatabaseSeeder {
     const passwordHash = await hashSeedPassword(this.passwordHasher);
     await this.dataSource.transaction(async (manager) => {
       const scope: SeedScope = { manager, today: this.clock.today(), now: this.clock.now() };
-      await seedUsers(scope, passwordHash);
+      const staff = await seedUsers(scope, passwordHash);
       const drivers = await seedDrivers(scope, passwordHash);
       const vehicles = await seedVehicles(scope);
       const centers = await seedDistributionCenters(scope);
-      await seedRoutes(scope, { centers, vehicles, drivers });
+      const routes = await seedRoutes(scope, { centers, vehicles, drivers });
+      await seedWorkshop(scope, { vehicles, routes, staff });
     });
     return 'seeded';
   }

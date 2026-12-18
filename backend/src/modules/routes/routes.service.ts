@@ -57,6 +57,15 @@ export class RoutesService {
     return route ?? null;
   }
 
+  /** Indica se o veículo está rodando agora (manutenção não pode começar). */
+  async isVehicleOnRoute(vehicleId: string): Promise<boolean> {
+    const routes = await this.routesRepository.findAll({
+      vehicleId,
+      status: RouteStatus.InProgress,
+    });
+    return routes.length > 0;
+  }
+
   /** O motorista só enxerga as próprias rotas (as dos outros respondem 404). */
   async findVisible(id: string, user: AuthUser): Promise<Route> {
     const route = await this.routesRepository.findById(id);
