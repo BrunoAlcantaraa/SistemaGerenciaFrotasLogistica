@@ -7,7 +7,7 @@ import { idOf } from './e2e-app.js';
 
 export const today = formatDateInTimeZone(new Date(), 'America/Sao_Paulo');
 
-export type Caller = (method: 'get' | 'post' | 'patch', path: string) => request.Test;
+export type Caller = (method: 'get' | 'post' | 'patch' | 'delete', path: string) => request.Test;
 
 export function callerFor(app: INestApplication<App>, token: string): Caller {
   return (method, path) =>

@@ -8,3 +8,10 @@ export type SeedScope = {
   /** Instante de referência para horários (início de rota, prazos de entrega). */
   now: Date;
 };
+
+/** Item da lista pela posição; erro claro se o seed mudar e o índice deixar de existir. */
+export function pick<T>(items: readonly T[], index: number): T {
+  const item = items[index];
+  if (item === undefined) throw new Error(`Seed: item ${index} não encontrado`);
+  return item;
+}

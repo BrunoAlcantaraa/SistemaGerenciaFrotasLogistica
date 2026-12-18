@@ -4,6 +4,7 @@ import type { PasswordHasher } from '../../modules/auth/password-hasher.js';
 import { User } from '../../modules/users/entities/user.entity.js';
 import type { SeedScope } from './seed-context.js';
 import { seedDistributionCenters } from './seed-distribution-centers.js';
+import { seedDocuments } from './seed-documents.js';
 import { seedDrivers } from './seed-drivers.js';
 import { hashSeedPassword, seedUsers } from './seed-users.js';
 import { seedRoutes } from './seed-routes.js';
@@ -36,6 +37,7 @@ export class DatabaseSeeder {
       const centers = await seedDistributionCenters(scope);
       const routes = await seedRoutes(scope, { centers, vehicles, drivers });
       await seedWorkshop(scope, { vehicles, routes, staff });
+      await seedDocuments(scope, { vehicles, drivers, staff });
     });
     return 'seeded';
   }
