@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { divIcon, type DivIcon } from 'leaflet';
 import type { ReactElement, ReactNode } from 'react';
 import { MapContainer, Marker, Polyline, Popup, TileLayer } from 'react-leaflet';
+import { cn } from '@/lib/cn';
 import { MapFraming } from './map-framing';
 
 export type MapPoint = [latitude: number, longitude: number];
@@ -37,6 +38,9 @@ export type MapViewProps = {
   className?: string | undefined;
 };
 
+/** Cria um contexto de empilhamento próprio para o mapa (ver o comentário no MapContainer). */
+export const MAP_STACKING_CLASS = 'isolate';
+
 // Centro do oeste do Paraná, usado só antes do primeiro enquadramento.
 const DEFAULT_CENTER: MapPoint = [-24.95, -53.9];
 
@@ -63,7 +67,14 @@ export function MapView({
     ...lines.flatMap((line) => line.points),
   ];
   return (
-    <MapContainer center={DEFAULT_CENTER} zoom={9} scrollWheelZoom className={className ?? ''}>
+    // `isolate` prende os z-index internos do Leaflet (painéis de 400 a 1000) dentro do mapa; sem
+    // isso eles passam por cima de diálogos, menu do celular e avisos, que usam z-30 a z-50.
+    <MapContainer
+      center={DEFAULT_CENTER}
+      zoom={9}
+      scrollWheelZoom
+      className={cn(MAP_STACKING_CLASS, className)}
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
